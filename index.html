@@ -172,10 +172,6 @@ src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1"
   :focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
   .langue { text-align: right; margin-bottom: 10px; }
   .langue a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 8px 16px; border: 1.5px solid var(--navy); border-radius: 999px; background: #ffffff; color: var(--navy); font-weight: 800; font-size: .9rem; text-decoration: none; }
-  .taux { background: var(--p-jaune); border: 2px solid var(--navy); border-radius: var(--rayon); box-shadow: 6px 6px 0 rgba(0,22,84,.15); padding: 14px 16px; margin-bottom: 22px; min-height: 88px; }
-  .taux-etiquette { font-size: .8rem; font-weight: 800; color: var(--gris); text-transform: uppercase; letter-spacing: .06em; }
-  .taux-valeur { font-family: "Baloo 2", sans-serif; color: var(--navy); font-size: 1.6rem; font-weight: 800; line-height: 1.2; transition: opacity .3s ease; }
-  .taux-date { font-size: .85rem; font-weight: 700; color: var(--gris); }
   .faq details { border-top: 1.5px solid var(--bord); padding: 4px 0; }
   .faq details:first-of-type { border-top: none; }
   .faq summary { font-family: "Baloo 2", sans-serif; color: var(--navy); font-weight: 800; font-size: 1rem; cursor: pointer; padding: 10px 28px 10px 0; position: relative; list-style: none; min-height: 44px; display: flex; align-items: center; }
@@ -183,14 +179,8 @@ src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1"
   .faq summary::after { content: "\25BE"; color: var(--orange); position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
   .faq details[open] summary::after { content: "\25B4"; }
   .faq p { font-size: .95rem; font-weight: 600; padding: 0 0 8px; }
-  .taux, .drapeaux, .avantages { margin-bottom: 28px; }
+  .drapeaux, .avantages { margin-bottom: 28px; }
   .avantages h2, .drapeaux h2 { font-size: 1.35rem; }
-  .convertisseur { border-top: 1.5px solid var(--bord); margin-top: 12px; padding-top: 12px; text-align: left; }
-  .convertisseur label { font-size: .8rem; font-weight: 800; color: var(--gris); text-transform: uppercase; letter-spacing: .06em; }
-  .convertisseur-ligne { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
-  .convertisseur input { flex: 1; min-width: 0; min-height: 48px; border: 2px solid var(--navy); border-radius: 14px; padding: 8px 12px; font-family: "Nunito Sans", sans-serif; font-size: 1.1rem; font-weight: 800; color: var(--navy); background: #ffffff; }
-  .convertisseur-resultat { font-size: 1rem; font-weight: 700; color: var(--navy); margin: 0; }
-  .convertisseur-resultat strong { font-family: "Baloo 2", sans-serif; font-size: 1.25rem; }
   .barre-action { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; justify-content: center; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: linear-gradient(to top, rgba(251,244,234,.97), rgba(251,244,234,.85)); border-top: 1.5px solid var(--bord); }
   .barre-action a { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; max-width: 488px; min-height: 48px; background: var(--jaune); color: var(--navy); border: 2px solid var(--navy); border-radius: 999px; box-shadow: 4px 4px 0 rgba(0,22,84,.25); font-family: "Baloo 2", sans-serif; font-size: 1.05rem; font-weight: 800; text-decoration: none; }
   @media (max-width: 600px) {
@@ -285,19 +275,6 @@ src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1"
     <h1>Envoie de l'argent au Nigeria et dans 10 pays. <span class="souligne">Reçu instantanément.</span></h1>
     <p class="sous-titre">Avec Mboapay, tu paies en F CFA et ton destinataire reçoit en nairas sur son compte bancaire au Nigeria, ou en monnaie locale sur Mobile Money dans les 7 autres pays.</p>
 
-    <div class="taux" role="status" aria-live="polite">
-      <p class="taux-etiquette">Taux du jour</p>
-      <p class="taux-valeur">1 F CFA = <span id="taux-valeur">…</span> ₦</p>
-      <p class="taux-date" id="taux-date">Taux du jour sur WhatsApp</p>
-      <div class="convertisseur">
-        <label for="montant-cfa">Tu envoies</label>
-        <div class="convertisseur-ligne">
-          <input id="montant-cfa" type="number" inputmode="numeric" min="1000" max="50000000" step="1000" value="100000" aria-label="Montant en F CFA">
-          <span>F CFA</span>
-        </div>
-        <p class="convertisseur-resultat">Tu reçois ≈ <strong id="montant-ngn">223 000 ₦</strong></p>
-      </div>
-    </div>
 
     <p class="indice">Clique ici pour rejoindre le groupe</p>
     <a class="btn-groupe" href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4V5a2 2 0 0 1 2-2Z" fill="currentColor"/></svg>Rejoindre le groupe WhatsApp →</a>
@@ -413,45 +390,6 @@ src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1"
     bouton.addEventListener('click', function () {
       if (window.fbq) fbq('track', 'Lead');
     });
-  })();
-  // Taux du jour : lu sur l'appli Mboapay (/api/taux), avec le dernier
-  // taux connu en secours (localStorage) et le message WhatsApp sinon.
-  (function () {
-    var el = document.getElementById('taux-valeur');
-    var dateEl = document.getElementById('taux-date');
-    var champ = document.getElementById('montant-cfa');
-    var sortie = document.getElementById('montant-ngn');
-    var tauxActuel = 2.23;
-    if (!el || !dateEl) return;
-    var CLE = 'mnp_dernier_taux_site';
-    function affiche(taux, dateTexte) {
-      el.textContent = Number(taux).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      dateEl.textContent = dateTexte;
-    }
-    function convertir() {
-      if (!champ || !sortie) return;
-      var montant = Math.max(0, Number(champ.value) || 0);
-      sortie.textContent = Math.round(montant * tauxActuel).toLocaleString('fr-FR') + ' ₦';
-    }
-    try {
-      var cache = JSON.parse(localStorage.getItem(CLE) || 'null');
-      if (cache && cache.taux) { tauxActuel = cache.taux; affiche(cache.taux, 'Taux du ' + cache.date); }
-    } catch (e) {}
-    if (champ) champ.addEventListener('input', convertir);
-    convertir();
-    var controleur = new AbortController();
-    var delai = setTimeout(function () { controleur.abort(); }, 8000);
-    fetch('https://app-echange-cfa-naira.onrender.com/api/taux', { signal: controleur.signal })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function (d) {
-        var date = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-        tauxActuel = d.taux;
-        affiche(d.taux, 'Taux du ' + date);
-        convertir();
-        try { localStorage.setItem(CLE, JSON.stringify({ taux: d.taux, date: date })); } catch (e) {}
-      })
-      .catch(function () { /* secours déjà affiché, sinon le message WhatsApp */ })
-      .finally(function () { clearTimeout(delai); });
   })();
   </script>
   <script>
