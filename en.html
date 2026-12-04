@@ -90,9 +90,14 @@ src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1"
   .etapes { list-style: none; counter-reset: etape; }
   .etapes li { padding: 7px 0 7px 40px; position: relative; font-size: 0.95rem; font-weight: 600; }
   .etapes li::before { counter-increment: etape; content: counter(etape); position: absolute; left: 0; top: 7px; width: 26px; height: 26px; border-radius: 50%; background: var(--navy); color: #ffffff; font-weight: 800; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; }
-  .pied { font-size: 0.95rem; color: var(--texte); animation: entree3d .7s cubic-bezier(.2,.7,.3,1.15) .64s backwards; }
-  .pied b { color: var(--navy); }
-  .pied a { color: var(--navy); font-weight: 800; }
+  .pied { background: var(--navy); border: 2px solid var(--navy); border-radius: var(--rayon); box-shadow: 6px 6px 0 rgba(0,22,84,.15); padding: 22px 18px 18px; text-align: center; animation: entree3d .7s cubic-bezier(.2,.7,.3,1.15) .64s backwards; }
+  .pied-nom { font-family: "Baloo 2", sans-serif; color: #ffffff; font-size: 1.5rem; font-weight: 800; line-height: 1.1; margin: 0 0 2px; }
+  .pied-nom span { color: var(--jaune); }
+  .pied-slogan { color: #E7F0FF; font-size: .9rem; font-weight: 700; margin: 0 0 14px; }
+  .pied-whatsapp { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 20px; background: var(--jaune); color: var(--navy); border-radius: 999px; font-family: "Baloo 2", sans-serif; font-size: 1rem; font-weight: 800; text-decoration: none; }
+  .pied-lien { margin: 12px 0 14px; }
+  .pied-lien a { color: #ffffff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .pied-legal { border-top: 1px solid rgba(255,255,255,.25); padding-top: 12px; font-size: .78rem; font-weight: 600; color: rgba(255,255,255,.75); margin: 0; }
   @keyframes entree3d {
     from { opacity: 0; transform: perspective(900px) rotateX(16deg) translateZ(-70px) translateY(22px); }
     to { opacity: 1; transform: perspective(900px) rotateX(0deg) translateZ(0) translateY(0); }
@@ -343,7 +348,13 @@ src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1"
       </details>
     </div>
 
-    <p class="pied"><b>Mboapay</b> — Easy Export Nigeria Ltd · Lagos, Kano, Douala<br>Exchange F CFA → Naira and 7 African countries. Today's rate on WhatsApp.<br>WhatsApp : <a href="https://wa.me/2347074092831">+234 707 409 2831</a> · <a href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY">Join the WhatsApp group</a></p>
+    <footer class="pied">
+      <p class="pied-nom">Mbo<span>apay</span></p>
+      <p class="pied-slogan">Your money, our priority</p>
+      <a class="pied-whatsapp" href="https://wa.me/2347074092831"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="vertical-align:-4px"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4V5a2 2 0 0 1 2-2Z" fill="currentColor"/></svg>WhatsApp: +234 707 409 2831</a>
+      <p class="pied-lien"><a href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY">Join the WhatsApp group →</a></p>
+      <p class="pied-legal">Mboapay — Easy Export Nigeria Ltd · Lagos, Kano, Douala<br>Exchange F CFA → Naira and 7 African countries.</p>
+    </footer>
   </div>
   <script>
   // Track clicks on the WhatsApp button (Meta pixel "Pixel Groupe WhatsApp")
