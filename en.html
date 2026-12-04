@@ -72,7 +72,7 @@ src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1"
   }
   .indice { font-weight: 800; color: var(--navy); margin-bottom: 8px; animation: rebond 1.2s ease-in-out 1.2s infinite; }
   @media (prefers-reduced-motion: reduce) {
-    .btn-groupe, .indice, .logo-carte, .logo-carte img, .badge, h1, .sous-titre, .rassure, .avantages, .pied, .drapeaux, .scene, .anneau, .fleche-echange, .billet-f, .billet-n, .billet-flip-f, .billet-flip-n, .perso-f, .perso-n, .drapeau-option { animation: none !important; }
+    .btn-groupe, .indice, .logo-carte, .logo-carte img, .badge, h1, .sous-titre, .rassure, .avantages, .pied, .drapeaux, .scene, .anneau, .fleche-echange, .billet-f, .billet-n, .billet-flip-f, .billet-flip-n, .perso-f, .perso-n, .drapeau-option, .drapeau-carte { animation: none !important; }
   .avantages, .drapeaux, .scene, .pied { opacity: 1 !important; }
     .forme { display: none; }
   }
@@ -102,6 +102,12 @@ src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1"
   @keyframes entree3d {
     from { opacity: 0; transform: perspective(900px) rotateX(16deg) translateZ(-70px) translateY(22px); }
     to { opacity: 1; transform: perspective(900px) rotateX(0deg) translateZ(0) translateY(0); }
+  }
+  @keyframes bouge-pays {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(2px, -3px); }
+    50% { transform: translate(-2px, -1px); }
+    75% { transform: translate(1px, 2px); }
   }
   @keyframes pop-pastille {
     from { opacity: 0; transform: scale(.7) translateY(6px); }
@@ -151,7 +157,7 @@ src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1"
   .drapeaux-groupe-bloc[open] .drapeau-option:nth-child(4) { animation-delay: .4s; }
   .anneau { transform-box: fill-box; transform-origin: center; opacity: 0; animation: pulse-point 2s ease-out infinite; }
   @keyframes pulse-point { 0% { transform: scale(1); opacity: .6; } 100% { transform: scale(2.4); opacity: 0; } }
-  .drapeau-carte { font-size: 13px; paint-order: stroke; stroke: #ffffff; stroke-width: 2.5px; }
+  .drapeau-carte { font-size: 13px; paint-order: stroke; stroke: #ffffff; stroke-width: 2.5px; animation: bouge-pays 6s ease-in-out infinite; }
   .fleche-echange { animation: glisse 2.4s ease-in-out infinite alternate; }
   @keyframes glisse { from { transform: translateX(-6px); } to { transform: translateX(6px); } }
   .billet-f { animation: echange-f 2.4s ease-in-out infinite alternate; }
@@ -220,14 +226,14 @@ src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1"
     </g>
     <circle class="anneau" cx="360" cy="176" r="4.5" fill="none" stroke="#FABA01" stroke-width="2"/>
     <circle cx="360" cy="176" r="4" fill="#FABA01" stroke="#ffffff" stroke-width="1.5"/>
-    <text class="drapeau-carte" x="314" y="144">🇸🇳</text>
-    <text class="drapeau-carte" x="330" y="134">🇲🇱</text>
-    <text class="drapeau-carte" x="358" y="148">🇳🇪</text>
-    <text class="drapeau-carte" x="342" y="162">🇨🇮</text>
-    <text class="drapeau-carte" x="352" y="178">🇧🇫</text>
-    <text class="drapeau-carte" x="356" y="196">🇹🇬</text>
-    <text class="drapeau-carte" x="370" y="196">🇧🇯</text>
-    <text class="drapeau-carte" x="386" y="182">🇳🇬</text>
+    <text class="drapeau-carte" x="314" y="144" style="animation-delay: 0s">🇸🇳</text>
+    <text class="drapeau-carte" x="330" y="134" style="animation-delay: 0.75s">🇲🇱</text>
+    <text class="drapeau-carte" x="358" y="148" style="animation-delay: 1.5s">🇳🇪</text>
+    <text class="drapeau-carte" x="342" y="162" style="animation-delay: 2.25s">🇨🇮</text>
+    <text class="drapeau-carte" x="352" y="178" style="animation-delay: 3s">🇧🇫</text>
+    <text class="drapeau-carte" x="356" y="196" style="animation-delay: 3.75s">🇹🇬</text>
+    <text class="drapeau-carte" x="370" y="196" style="animation-delay: 4.5s">🇧🇯</text>
+    <text class="drapeau-carte" x="386" y="182" style="animation-delay: 5.25s">🇳🇬</text>
       <g class="fleche-echange" stroke="#FABA01" stroke-width="3" stroke-linecap="round" fill="none">
         <line x1="216" y1="110" x2="264" y2="110"/>
         <polyline points="256,104 266,110 256,116"/>
