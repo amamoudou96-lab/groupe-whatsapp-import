@@ -257,6 +257,10 @@ src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1"
 
   :focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
   .langue { text-align: right; margin-bottom: 10px; }
+  .entete { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .entete-logo { display: block; flex: 0 1 auto; min-width: 0; }
+  .entete-logo img { height: 44px; width: auto; max-width: 230px; display: block; }
+  .entete .langue { margin-bottom: 0; flex: 0 0 auto; }
   .langue a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 8px 16px; border: 1.5px solid var(--navy); border-radius: 999px; background: #ffffff; color: var(--navy); font-weight: 800; font-size: .9rem; text-decoration: none; }
   .faq details { border-top: 1.5px solid var(--bord); padding: 4px 0; }
   .faq details:first-of-type { border-top: none; }
@@ -290,8 +294,10 @@ src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1"
     <div class="forme forme-f3"></div>
   </div>
   <div class="page">
-    <p class="langue"><a href="niger.html" lang="fr" aria-label="Voir cette page en français">Français</a></p>
-<div class="logo-carte"><a href="/"><img src="/logo-mboapay-920.png" width="920" height="195" alt="Mboapay" fetchpriority="high"></a></div>
+    <header class="entete">
+      <a href="/" class="entete-logo" aria-label="Mboapay"><img src="/logo-mboapay-920.png" width="920" height="195" alt="Mboapay" fetchpriority="high"></a>
+      <p class="langue"><a href="niger.html" lang="fr" aria-label="Voir cette page en français">Français</a></p>
+    </header>
 
     <span class="badge">Mboapay · 🇳🇪 Niger</span>
     <h1>Send money from Cameroon to Niger. <span class="souligne">Received instantly.</span></h1>
