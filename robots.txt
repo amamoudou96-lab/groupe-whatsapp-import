@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mboapay.vercel.app/sitemap.xml
