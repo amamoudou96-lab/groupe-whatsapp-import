@@ -272,8 +272,8 @@ src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1"
   .drapeau { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4px; background: var(--creme); border: 1.5px solid var(--bord); border-radius: 16px; padding: 12px 10px; min-width: 0; }
   .drapeau-icone { font-size: 1.9rem; line-height: 1.2; }
   .drapeau-nom { font-weight: 800; color: var(--navy); font-size: .85rem; }
-  .drapeau-nom a { color: inherit; text-decoration: none; }
-  .drapeau-nom a:hover { text-decoration: underline; }
+  a.drapeau { color: inherit; text-decoration: none; }
+  a.drapeau:hover .drapeau-nom, a.drapeau:active .drapeau-nom { text-decoration: underline; }
   .drapeau-monnaie { font-weight: 700; color: var(--gris); font-size: .8rem; line-height: 1.35; }
   .drapeau-options { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 4px; }
   .drapeau-option { background: #E7F0FF; color: var(--navy); font-size: .75rem; font-weight: 700; line-height: 1.3; padding: 4px 9px; border: 1px solid #B9D2F5; border-radius: 999px; }
@@ -424,26 +424,26 @@ src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1"
     <summary class="drapeaux-groupe"><span>Afrique de l'Ouest</span><span class="drapeaux-compte">8 pays</span></summary>
     <div class="drapeaux-liste">
     <span class="drapeau"><span class="drapeau-icone">🇳🇬</span><span class="drapeau-nom">Nigeria</span><span class="drapeau-monnaie">Naira (₦) · compte bancaire</span></span>
-    <span class="drapeau"><span class="drapeau-icone">🇨🇮</span><span class="drapeau-nom"><a href="/cote-divoire.html">Côte d'Ivoire</a></span><span class="drapeau-monnaie">Franc CFA (F CFA) · Mobile Money</span><span class="drapeau-options"><span class="drapeau-option">Wave</span><span class="drapeau-option">MTN MoMo</span><span class="drapeau-option">Moov Money</span></span></span>
-    <span class="drapeau"><span class="drapeau-icone">🇸🇳</span><span class="drapeau-nom"><a href="/senegal.html">Sénégal</a></span><span class="drapeau-monnaie">Franc CFA (F CFA) · Mobile Money</span><span class="drapeau-options"><span class="drapeau-option">Wave</span><span class="drapeau-option">Orange Money</span></span></span>
-    <span class="drapeau"><span class="drapeau-icone">🇧🇫</span><span class="drapeau-nom"><a href="/burkina-faso.html">Burkina Faso</a></span><span class="drapeau-monnaie">Franc CFA (F CFA) · Mobile Money</span><span class="drapeau-options"><span class="drapeau-option">Moov Money</span></span></span>
-    <span class="drapeau"><span class="drapeau-icone">🇧🇯</span><span class="drapeau-nom"><a href="/benin.html">Bénin</a></span><span class="drapeau-monnaie">Franc CFA (F CFA) · Mobile Money</span><span class="drapeau-options"><span class="drapeau-option">Moov Money</span></span></span>
-    <span class="drapeau"><span class="drapeau-icone">🇹🇬</span><span class="drapeau-nom"><a href="/togo.html">Togo</a></span><span class="drapeau-monnaie">Franc CFA (F CFA) · Mobile Money</span><span class="drapeau-options"><span class="drapeau-option">Mixx by Yas</span><span class="drapeau-option">Moov Money</span></span></span>
-    <span class="drapeau"><span class="drapeau-icone">🇳🇪</span><span class="drapeau-nom"><a href="/niger.html">Niger</a></span><span class="drapeau-monnaie">Franc CFA (F CFA) · Mobile Money</span><span class="drapeau-options"><span class="drapeau-option">Airtel Money</span><span class="drapeau-option">Zamanicash</span><span class="drapeau-option">Moov Money</span></span></span>
+    <a class="drapeau" href="/cote-divoire.html"><span class="drapeau-icone">🇨🇮</span><span class="drapeau-nom">Côte d'Ivoire</span><span class="drapeau-monnaie">Franc CFA (F CFA) · Mobile Money</span><span class="drapeau-options"><span class="drapeau-option">Wave</span><span class="drapeau-option">MTN MoMo</span><span class="drapeau-option">Moov Money</span></span></a>
+    <a class="drapeau" href="/senegal.html"><span class="drapeau-icone">🇸🇳</span><span class="drapeau-nom">Sénégal</span><span class="drapeau-monnaie">Franc CFA (F CFA) · Mobile Money</span><span class="drapeau-options"><span class="drapeau-option">Wave</span><span class="drapeau-option">Orange Money</span></span></a>
+    <a class="drapeau" href="/burkina-faso.html"><span class="drapeau-icone">🇧🇫</span><span class="drapeau-nom">Burkina Faso</span><span class="drapeau-monnaie">Franc CFA (F CFA) · Mobile Money</span><span class="drapeau-options"><span class="drapeau-option">Moov Money</span></span></a>
+    <a class="drapeau" href="/benin.html"><span class="drapeau-icone">🇧🇯</span><span class="drapeau-nom">Bénin</span><span class="drapeau-monnaie">Franc CFA (F CFA) · Mobile Money</span><span class="drapeau-options"><span class="drapeau-option">Moov Money</span></span></a>
+    <a class="drapeau" href="/togo.html"><span class="drapeau-icone">🇹🇬</span><span class="drapeau-nom">Togo</span><span class="drapeau-monnaie">Franc CFA (F CFA) · Mobile Money</span><span class="drapeau-options"><span class="drapeau-option">Mixx by Yas</span><span class="drapeau-option">Moov Money</span></span></a>
+    <a class="drapeau" href="/niger.html"><span class="drapeau-icone">🇳🇪</span><span class="drapeau-nom">Niger</span><span class="drapeau-monnaie">Franc CFA (F CFA) · Mobile Money</span><span class="drapeau-options"><span class="drapeau-option">Airtel Money</span><span class="drapeau-option">Zamanicash</span><span class="drapeau-option">Moov Money</span></span></a>
     <span class="drapeau"><span class="drapeau-icone">🇲🇱</span><span class="drapeau-nom">Mali</span><span class="drapeau-monnaie">Bientôt disponible</span></span>
     </div>
   </details>
   <details class="drapeaux-groupe-bloc">
     <summary class="drapeaux-groupe"><span>Amérique du Nord</span><span class="drapeaux-compte">2 pays</span></summary>
     <div class="drapeaux-liste">
-    <span class="drapeau"><span class="drapeau-icone">🇺🇸</span><span class="drapeau-nom"><a href="/etats-unis.html">États-Unis</a></span><span class="drapeau-monnaie">Dollars US ($) · compte bancaire</span><span class="drapeau-options"><span class="drapeau-option">RTP · instantané</span><span class="drapeau-option">Push to Card · quelques minutes</span><span class="drapeau-option">Domestic Wire · 4 h ouvrées</span><span class="drapeau-option">ACH · 1-3 jours ouvrés</span></span></span>
-    <span class="drapeau"><span class="drapeau-icone">🇨🇦</span><span class="drapeau-nom"><a href="/canada.html">Canada</a></span><span class="drapeau-monnaie">Dollars CA ($) · compte bancaire</span><span class="drapeau-options"><span class="drapeau-option">Interac e-Transfer® · quelques minutes</span><span class="drapeau-option">EFT · 12-48 h ouvrées</span></span></span>
+    <a class="drapeau" href="/etats-unis.html"><span class="drapeau-icone">🇺🇸</span><span class="drapeau-nom">États-Unis</span><span class="drapeau-monnaie">Dollars US ($) · compte bancaire</span><span class="drapeau-options"><span class="drapeau-option">RTP · instantané</span><span class="drapeau-option">Push to Card · quelques minutes</span><span class="drapeau-option">Domestic Wire · 4 h ouvrées</span><span class="drapeau-option">ACH · 1-3 jours ouvrés</span></span></a>
+    <a class="drapeau" href="/canada.html"><span class="drapeau-icone">🇨🇦</span><span class="drapeau-nom">Canada</span><span class="drapeau-monnaie">Dollars CA ($) · compte bancaire</span><span class="drapeau-options"><span class="drapeau-option">Interac e-Transfer® · quelques minutes</span><span class="drapeau-option">EFT · 12-48 h ouvrées</span></span></a>
     </div>
   </details>
   <details class="drapeaux-groupe-bloc">
     <summary class="drapeaux-groupe"><span>Europe</span><span class="drapeaux-compte">Euros (€)</span></summary>
     <div class="drapeaux-liste">
-    <span class="drapeau"><span class="drapeau-icone">🇪🇺</span><span class="drapeau-nom"><a href="/union-europeenne.html">Union européenne</a></span><span class="drapeau-monnaie">Euros (€) · compte bancaire</span><span class="drapeau-options"><span class="drapeau-option">SEPA · quelques minutes</span></span></span>
+    <a class="drapeau" href="/union-europeenne.html"><span class="drapeau-icone">🇪🇺</span><span class="drapeau-nom">Union européenne</span><span class="drapeau-monnaie">Euros (€) · compte bancaire</span><span class="drapeau-options"><span class="drapeau-option">SEPA · quelques minutes</span></span></a>
     </div>
   </details>
 </div>
