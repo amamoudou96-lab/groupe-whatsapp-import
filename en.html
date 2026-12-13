@@ -173,10 +173,10 @@ src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1"
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;600;700;800&display=swap"></noscript>
 <style>
   :root {
-    --navy:#07134F; --creme:#FBF6EE; --or:#FFC629; --orange:#C2410C;
+    --navy:#07134F; --creme:#FBF6EE; --or:#FFC629;
     --texte:#0A1445; --gris:#4B5563; --bord:#E7E0D2;
-    --or-pale:#FFF3D6; --vert-confiance:#00B894; --blanc:var(--blanc); --rayon:24px;
-    --bleu-clair:var(--bleu-clair); --bleu-clair-bord:var(--bleu-clair-bord); --peau:#E8B48C;
+    --or-pale:#FFF3D6; --vert-confiance:#00B894; --blanc:#ffffff; --rayon:24px;
+    --bleu-clair:#E7F0FF; --bleu-clair-bord:#B9D2F5; --peau:#E8B48C;
     --navy-rgb:7 19 79; --or-rgb:255 198 41; --creme-rgb:251 246 238;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -185,7 +185,7 @@ src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1"
   .page { max-width: 520px; margin: 0 auto; padding: 20px 18px 120px; text-align: center; position: relative; z-index: 1; perspective: 1200px; }
   .logo-carte { background: var(--blanc); border: 2px solid var(--navy); border-radius: var(--rayon); box-shadow: 6px 6px 0 rgba(var(--navy-rgb),.15); padding: 16px; margin-bottom: 26px; }
   .logo-carte img { max-width: 460px; width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 18px; }
-  .badge { display: inline-block; background: var(--or); color: var(--navy); font-weight: 800; font-size: 0.85rem; padding: 6px 16px; border-radius: 999px; margin-bottom: 16px; box-shadow: 0 3px 0 var(--orange); animation: flotte 4s ease-in-out 1s infinite; }
+  .badge { display: inline-block; background: var(--or); color: var(--navy); font-weight: 800; font-size: 0.85rem; padding: 6px 16px; border-radius: 999px; margin-bottom: 16px; box-shadow: 0 3px 0 var(--navy); animation: flotte 4s ease-in-out 1s infinite; }
   h1 { font-family: "Montserrat", sans-serif; color: var(--navy); font-size: 2rem; line-height: 1.15; margin-bottom: 12px; }
   .souligne { background: var(--or); -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 .12em; border-radius: .18em; }
   .sous-titre { color: var(--gris); font-weight: 600; font-size: 1.05rem; margin-bottom: 24px; }
@@ -292,7 +292,7 @@ src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1"
   .drapeaux-groupe-bloc { margin: 0 0 8px; }
   .drapeaux-groupe { font-family: "Montserrat", sans-serif; color: var(--navy); font-size: .95rem; font-weight: 800; margin: 10px 0 0; padding: 10px 14px; background: var(--creme); border: 1.5px solid var(--bord); border-radius: 14px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
   .drapeaux-groupe::-webkit-details-marker { display: none; }
-  .drapeaux-groupe::after { content: "\25BE"; color: var(--orange); font-size: 1.1rem; }
+  .drapeaux-groupe::after { content: "\25BE"; color: var(--navy); font-size: 1.1rem; }
   details[open] .drapeaux-groupe::after { content: "\25B4"; }
   .drapeaux-compte { color: var(--gris); font-weight: 700; font-size: .8rem; margin-left: auto; margin-right: 10px; }
   .drapeaux-groupe-bloc .drapeaux-liste { margin-top: 10px; }
@@ -326,7 +326,7 @@ src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1"
   .billet-flip-f, .billet-flip-n { transform-box: fill-box; transform-origin: center; animation: flip-billet 2.4s ease-in-out infinite alternate; }
   @keyframes flip-billet { 0%, 100% { transform: perspective(500px) rotateY(0deg); } 50% { transform: perspective(500px) rotateY(80deg); } }
 
-  :focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+  :focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
   .langue { text-align: right; margin-bottom: 10px; }
   .entete { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
   .entete-logo { display: block; flex: 0 1 auto; min-width: 0; }
@@ -337,7 +337,7 @@ src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1"
   .faq details:first-of-type { border-top: none; }
   .faq summary { font-family: "Montserrat", sans-serif; color: var(--navy); font-weight: 800; font-size: 1rem; cursor: pointer; padding: 10px 28px 10px 0; position: relative; list-style: none; min-height: 44px; display: flex; align-items: center; }
   .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: "\25BE"; color: var(--orange); position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
+  .faq summary::after { content: "\25BE"; color: var(--navy); position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
   .faq details[open] summary::after { content: "\25B4"; }
   .faq p { font-size: .95rem; font-weight: 600; padding: 0 0 8px; }
   .drapeaux, .avantages { margin-bottom: 28px; }
@@ -401,7 +401,7 @@ src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1"
       <path d="M 220.0 0.0 L 225.0 1.0 L 231.0 10.0 L 236.0 24.0 L 233.0 30.0 L 234.0 36.0 L 254.0 40.0 L 259.0 46.0 L 283.0 55.0 L 284.0 48.0 L 288.0 40.0 L 293.0 36.0 L 298.0 35.0 L 308.0 36.0 L 344.0 50.0 L 351.0 50.0 L 366.0 46.0 L 394.0 51.0 L 399.0 57.0 L 404.0 70.0 L 403.0 81.0 L 399.0 87.0 L 400.0 91.0 L 412.0 110.0 L 427.0 128.0 L 430.0 142.0 L 443.0 160.0 L 447.0 170.0 L 463.0 182.0 L 473.0 200.0 L 476.0 203.0 L 485.0 203.0 L 495.0 201.0 L 513.0 193.0 L 528.0 192.0 L 532.0 197.0 L 534.0 205.0 L 530.0 225.0 L 512.0 263.0 L 475.0 298.0 L 455.0 321.0 L 447.0 335.0 L 445.0 341.0 L 445.0 369.0 L 453.0 400.0 L 454.0 417.0 L 452.0 425.0 L 421.0 452.0 L 406.0 459.0 L 405.0 486.0 L 401.0 497.0 L 391.0 505.0 L 378.0 527.0 L 363.0 546.0 L 348.0 561.0 L 333.0 568.0 L 295.0 572.0 L 286.0 572.0 L 274.0 568.0 L 267.0 560.0 L 266.0 545.0 L 262.0 534.0 L 259.0 529.0 L 247.0 519.0 L 244.0 513.0 L 238.0 487.0 L 238.0 480.0 L 240.0 476.0 L 235.0 471.0 L 222.0 449.0 L 218.0 435.0 L 218.0 412.0 L 222.0 401.0 L 224.0 387.0 L 228.0 379.0 L 224.0 354.0 L 216.0 337.0 L 200.0 320.0 L 193.0 308.0 L 193.0 292.0 L 198.0 279.0 L 198.0 268.0 L 178.0 266.0 L 153.0 251.0 L 144.0 252.0 L 128.0 260.0 L 110.0 264.0 L 72.0 265.0 L 57.0 263.0 L 51.0 260.0 L 23.0 233.0 L 17.0 218.0 L 7.0 207.0 L 3.0 192.0 L 0.0 188.0 L 0.0 172.0 L 5.0 123.0 L 6.0 116.0 L 10.0 108.0 L 34.0 84.0 L 39.0 76.0 L 56.0 64.0 L 89.0 29.0 L 100.0 23.0 L 108.0 12.0 L 114.0 11.0 L 130.0 17.0 L 138.0 17.0 L 150.0 10.0 L 160.0 7.0 L 203.0 6.0 L 219.0 1.0 Z" style="fill:var(--or-pale);stroke:var(--navy)" stroke-width="6.5" stroke-linejoin="round"/>
       <path d="M 509.0 386.0 L 514.0 387.0 L 519.0 392.0 L 522.0 400.0 L 522.0 427.0 L 518.0 444.0 L 513.0 458.0 L 492.0 498.0 L 486.0 505.0 L 480.0 508.0 L 471.0 508.0 L 464.0 505.0 L 459.0 500.0 L 453.0 481.0 L 455.0 464.0 L 463.0 450.0 L 464.0 431.0 L 469.0 423.0 L 488.0 416.0 L 496.0 407.0 L 508.0 387.0 Z" style="fill:var(--or-pale);stroke:var(--navy)" stroke-width="6.5" stroke-linejoin="round"/>
     </g>
-    <circle class="anneau" cx="360" cy="176" r="4.5" fill="none" style="stroke:var(--orange)" stroke-width="2"/>
+    <circle class="anneau" cx="360" cy="176" r="4.5" fill="none" style="stroke:var(--or)" stroke-width="2"/>
     <circle cx="360" cy="176" r="4" style="fill:var(--or);stroke:var(--blanc)" stroke-width="1.5"/>
     <image class="drapeau-carte" href="drapeaux/sn.svg" x="314" y="131" width="19" height="14" style="animation-delay: 0s"/>
     <image class="drapeau-carte" href="drapeaux/ml.svg" x="330" y="121" width="19" height="14" style="animation-delay: 0.75s"/>
@@ -449,7 +449,7 @@ src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1"
         <ellipse cx="20" cy="66" rx="18" ry="3" fill="rgba(7,19,79,.12)"/>
         <rect x="0" y="0" width="40" height="64" rx="9" style="fill:var(--navy);stroke:var(--or)" stroke-width="2"/>
         <rect x="4.5" y="7" width="31" height="44" rx="3" style="fill:var(--blanc)"/>
-        <text x="20" y="37" text-anchor="middle" font-size="22" font-weight="800" style="fill:var(--orange)">✓</text>
+        <text x="20" y="37" text-anchor="middle" font-size="22" font-weight="800" style="fill:var(--navy)">✓</text>
         <rect x="14" y="55" width="12" height="2.5" rx="1.25" style="fill:var(--or)"/>
       </g>
       <g class="billet-f"><g class="billet-flip-f"><rect x="0" y="0" width="42" height="22" rx="3" style="fill:var(--blanc);stroke:var(--navy)" stroke-width="2"/><text x="21" y="15" text-anchor="middle" font-size="9" font-weight="800" style="fill:var(--navy)">F CFA</text></g></g>
