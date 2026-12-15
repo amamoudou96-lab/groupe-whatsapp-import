@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /apercu-
+Disallow: /scene-
 
 Sitemap: https://mboapay.vercel.app/sitemap.xml
