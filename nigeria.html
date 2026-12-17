@@ -426,16 +426,9 @@ src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1"
   </div>
   <script>
   (function () {
-    var CLE = 'mboapay_popup_whatsapp_ferme';
-    var SEPT_JOURS = 7 * 24 * 60 * 60 * 1000;
-    try {
-      var fermeLe = parseInt(localStorage.getItem(CLE) || '0', 10);
-      if (fermeLe && (Date.now() - fermeLe) < SEPT_JOURS) return;
-    } catch (e) {}
     var fond = document.getElementById('popup-wa-fond');
     if (!fond) return;
-    function memoriser() { try { localStorage.setItem(CLE, String(Date.now())); } catch (e) {} }
-    function fermer() { fond.classList.remove('visible'); memoriser(); }
+    function fermer() { fond.classList.remove('visible'); }
     setTimeout(function () {
       fond.classList.add('visible');
       if (window.fbq) fbq('trackCustom', 'PopupWhatsAppAffiche');
@@ -448,7 +441,6 @@ src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1"
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && fond.classList.contains('visible')) fermer(); });
     document.getElementById('popup-wa-btn').addEventListener('click', function () {
       if (window.fbq) fbq('track', 'Lead');
-      memoriser();
     });
   })();
   </script>
