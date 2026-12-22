@@ -35,7 +35,7 @@
   "alternateName": "Mboapay Exchange",
   "description": "Send money from Cameroon, Chad, Gabon, Congo-Brazzaville and the Central African Republic to 11 destinations: Nigeria, Côte d’Ivoire, Senegal, Burkina Faso, Benin, Togo, Niger, the United States, Canada, Morocco and the European Union, Mali coming soon. Received in local currency, via Mobile Money or bank account. Know the rate before you pay.",
   "slogan": "Your money, our priority",
-  "url": "https://mboapay.vercel.app/",
+  "url": "https://mboapay.vercel.app/en.html",
   "logo": "https://mboapay.vercel.app/logo-mboapay-920.png",
   "currenciesAccepted": "XAF",
   "paymentAccepted": "Mobile Money, Bank Transfer",
@@ -163,8 +163,7 @@ fbq('init', '1828137934892724');
 fbq('track', 'PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1"
-/></noscript>
+src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1" alt="" /></noscript>
 <!-- End Meta Pixel Code -->
 <style>
   :root {
@@ -414,6 +413,8 @@ src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1"
       <p class="langue"><a href="index.html" lang="fr" aria-label="Voir cette page en français">Français</a></p>
     </header>
 
+  <main>
+
     <span class="badge">11 active destinations, Mali coming soon</span>
     <h1>Send money from Cameroon, Chad, Gabon, Congo-Brazzaville and the Central African Republic to 11 destinations.</h1>
     <p class="promesse"><span class="souligne">Received in a few minutes.</span></p>
@@ -604,7 +605,9 @@ src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1"
       </details>
     </div>
 
-    <footer class="pied">
+    </main>
+
+  <footer class="pied">
       <p class="pied-nom">Mbo<span>apay</span></p>
       <p class="pied-slogan">Your money, our priority</p>
       <a class="pied-whatsapp" href="https://wa.me/2347074092831?text=Hello%20Mboapay%2C%20I%20want%20to%20exchange%20F%20CFA."><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="vertical-align:-4px"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4V5a2 2 0 0 1 2-2Z" fill="currentColor"/></svg>WhatsApp: +234 707 409 2831</a>
@@ -613,13 +616,13 @@ src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1"
     </footer>
   </div>
   <script>
-  // Track clicks on the WhatsApp button (Meta pixel "Pixel Groupe WhatsApp")
+  // Track clicks on all WhatsApp buttons/links (Meta pixel)
   (function () {
-    var boutons = document.querySelectorAll('.btn-groupe, .btn-whatsapp');
+    var boutons = document.querySelectorAll('a[href*="wa.me"], a[href*="chat.whatsapp.com"]:not(#popup-wa-btn)');
     boutons.forEach(function (bouton) {
-    bouton.addEventListener('click', function () {
-      if (window.fbq) fbq('track', 'Lead');
-    });
+      bouton.addEventListener('click', function () {
+        if (window.fbq) fbq('track', 'Lead');
+      });
     });
   })();
   </script>
@@ -633,8 +636,9 @@ src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1"
       entrees.forEach(function (entree) {
         if (entree.isIntersecting) { entree.target.classList.add('visible'); observateur.unobserve(entree.target); }
       });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.01 });
     cartes.forEach(function (c) { observateur.observe(c); });
+    setTimeout(toutAfficher, 1500);
   })();
   </script>
   <script>
