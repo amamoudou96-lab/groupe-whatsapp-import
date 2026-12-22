@@ -146,22 +146,40 @@ def main():
         if a.stack:
             errors.append(f"{fn}: unclosed tags {a.stack}")
 
-        if expected_url not in sitemap_locs:
-            errors.append(f"{fn}: missing from sitemap.xml")
+        # 404.html is a utility page, not indexable content: it must stay
+        # OUT of the sitemap, carry noindex, and has no canonical/hreflang
+        # pair. It still gets the structural, link, image and Pixel checks.
+        is_404 = fn == "404.html"
+        if is_404:
+            if expected_url in sitemap_locs:
+                errors.append("404.html: must not be in sitemap.xml")
+            robots = [m.get("content", "") for m in a.metas
+                      if m.get("name", "").lower() == "robots"]
+            if not any("noindex" in r for r in robots):
+                errors.append("404.html: missing robots noindex")
+            if "1828137934892724" not in raw:
+                errors.append("404.html: missing Meta Pixel")
+            if "https://wa.me/2347074092831" not in raw:
+                errors.append("404.html: missing direct WhatsApp link")
+            if "fonts.googleapis" in raw or "fonts.gstatic" in raw:
+                errors.append("404.html: external font (must stay light)")
+        else:
+            if expected_url not in sitemap_locs:
+                errors.append(f"{fn}: missing from sitemap.xml")
 
-        # Canonical + hreflang
-        canon = [l.get("href") for l in a.links if "canonical" in l.get("rel", "").split()]
-        if canon != [expected_url]:
-            errors.append(f"{fn}: canonical={canon} != [{expected_url}]")
-        hl = {
-            l.get("hreflang"): l.get("href")
-            for l in a.links
-            if l.get("rel") == "alternate" and l.get("hreflang")
-        }
-        hreflang_map[fn] = hl
-        for req in ("fr", "en", "x-default"):
-            if req not in hl:
-                errors.append(f"{fn}: missing hreflang={req}")
+            # Canonical + hreflang
+            canon = [l.get("href") for l in a.links if "canonical" in l.get("rel", "").split()]
+            if canon != [expected_url]:
+                errors.append(f"{fn}: canonical={canon} != [{expected_url}]")
+            hl = {
+                l.get("hreflang"): l.get("href")
+                for l in a.links
+                if l.get("rel") == "alternate" and l.get("hreflang")
+            }
+            hreflang_map[fn] = hl
+            for req in ("fr", "en", "x-default"):
+                if req not in hl:
+                    errors.append(f"{fn}: missing hreflang={req}")
 
         # Assets in <link> and <meta>
         for l in a.links:
@@ -227,7 +245,8 @@ def main():
                 or 'closest(\'a[href*="wa.me"], a[href*="chat.whatsapp.com"]\')' not in raw \
                 or "lien.id === 'popup-wa-btn'" not in raw:
             errors.append(f"{fn}: incomplete WhatsApp Lead tracking (delegated listener)")
-        if "setTimeout(toutAfficher" not in raw:
+        # Popup fallback only applies to content pages, not the 404.
+        if fn != "404.html" and "setTimeout(toutAfficher" not in raw:
             errors.append(f"{fn}: missing IntersectionObserver fallback timeout")
 
     # 3. Hreflang reciprocity

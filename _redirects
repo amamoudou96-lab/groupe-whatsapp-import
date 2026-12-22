@@ -1,0 +1,46 @@
+# Mboapay - redirections canoniques pour Cloudflare Pages.
+# IMPORTANT, ne pas casser les URLs .html indexees :
+# Cloudflare Pages redirige lui-meme /page.html vers /page (308).
+# Ajouter ici "/page /page.html 301" creerait une BOUCLE infinie.
+# On ne lutte donc pas contre Pages : on normalise seulement les
+# variantes (slash final, /index, /home) vers la forme servie par
+# Pages, en un seul saut, sans boucle.
+# Les URLs .html du sitemap et des canonicals continuent de
+# repondre (308 vers la forme sans extension). Le choix final
+# (garder .html ou passer en URLs propres) est documente dans
+# GUIDE-CLOUDFLARE-PAGES.md, section migration, NON active ici.
+# Fichier ignore par Vercel et GitHub Pages.
+
+/index.html / 301
+/index / 301
+/index/ / 301
+/home / 301
+/home/ / 301
+/accueil / 301
+/accueil/ / 301
+
+/en/ /en 301
+/benin/ /benin 301
+/benin-en/ /benin-en 301
+/burkina-faso/ /burkina-faso 301
+/burkina-faso-en/ /burkina-faso-en 301
+/canada/ /canada 301
+/canada-en/ /canada-en 301
+/cote-divoire/ /cote-divoire 301
+/cote-divoire-en/ /cote-divoire-en 301
+/etats-unis/ /etats-unis 301
+/etats-unis-en/ /etats-unis-en 301
+/maroc/ /maroc 301
+/maroc-en/ /maroc-en 301
+/mentions-legales/ /mentions-legales 301
+/mentions-legales-en/ /mentions-legales-en 301
+/niger/ /niger 301
+/niger-en/ /niger-en 301
+/nigeria/ /nigeria 301
+/nigeria-en/ /nigeria-en 301
+/senegal/ /senegal 301
+/senegal-en/ /senegal-en 301
+/togo/ /togo 301
+/togo-en/ /togo-en 301
+/union-europeenne/ /union-europeenne 301
+/union-europeenne-en/ /union-europeenne-en 301

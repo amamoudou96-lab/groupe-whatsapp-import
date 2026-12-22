@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page introuvable — Mboapay | Page not found</title>
+<meta name="description" content="Cette page n'existe pas ou a été déplacée. Retournez à l'accueil Mboapay ou écrivez-nous sur WhatsApp. This page does not exist.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#07134F">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1828137934892724');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+<style>
+  :root{--navy:#07134F;--creme:#FBF6EE;--or:#FFC629;--vert:#00B894}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--creme);color:var(--navy);line-height:1.55;min-height:100vh;display:flex;flex-direction:column}
+  header{background:var(--navy);padding:18px 20px}
+  header img{display:block;height:44px;width:auto}
+  main{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 20px}
+  .carte{max-width:560px;text-align:center}
+  .code{font-size:72px;font-weight:800;line-height:1;color:var(--navy)}
+  .code span{color:var(--or)}
+  h1{font-size:28px;margin:14px 0 10px}
+  p{color:#3d4466;margin:0 auto 12px;max-width:46ch}
+  .en{font-size:15px}
+  .boutons{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
+  a.btn{display:inline-block;padding:14px 22px;border-radius:999px;font-weight:700;text-decoration:none}
+  a.wa{background:var(--vert);color:#fff}
+  a.accueil{background:var(--or);color:var(--navy)}
+  a.home{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+  footer{padding:18px 20px;text-align:center;font-size:14px;color:#3d4466}
+  footer a{color:var(--navy)}
+</style>
+</head>
+<body>
+<header>
+  <a href="/"><img src="/logo-mboapay.png" alt="Mboapay" width="176" height="44"></a>
+</header>
+<main>
+  <div class="carte">
+    <div class="code">4<span>0</span>4</div>
+    <h1>Cette page n'existe pas</h1>
+    <p>Le lien est peut-être ancien ou mal copié. Pas de souci : revenez à l'accueil, ou écrivez-nous directement sur WhatsApp, on vous répond.</p>
+    <p class="en" lang="en">This page does not exist. Go back to the home page, or message us directly on WhatsApp.</p>
+    <div class="boutons">
+      <a class="btn wa" href="https://wa.me/2347074092831" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+      <a class="btn accueil" href="/">Accueil</a>
+      <a class="btn home" href="/en.html" lang="en">Home (EN)</a>
+    </div>
+  </div>
+</main>
+<footer>
+  <p>Mboapay — <a href="/">Accueil</a> · <a href="/en.html" lang="en">Home</a> · <a href="https://wa.me/2347074092831" target="_blank" rel="noopener">WhatsApp : +234 707 409 2831</a></p>
+</footer>
+<script>
+// Meme suivi Lead que les autres pages : un clic WhatsApp = un Lead.
+document.addEventListener('click', function (e) {
+  var lien = e.target.closest ? e.target.closest('a[href*="wa.me"], a[href*="chat.whatsapp.com"]') : null;
+  if (!lien || lien.id === 'popup-wa-btn') { return; }
+  if (typeof fbq === 'function') { fbq('track', 'Lead'); }
+});
+</script>
+</body>
+</html>
