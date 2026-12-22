@@ -9,11 +9,13 @@
 <meta property="og:description" content="Send money to Benin from Cameroon, Chad, Gabon, Congo-Brazzaville and the Central African Republic with Mboapay. Receive in CFA franc (F CFA) via Mobile Money (Moov Money). Know the rate before you pay, with proof of receipt on every transfer.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mboapay.vercel.app/benin-en.html">
-<meta property="og:image" content="https://mboapay.vercel.app/logo-mboapay-og.png">
+<meta property="og:image" content="https://mboapay.vercel.app/partage-en-1200x628.png">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="255">
+<meta property="og:image:height" content="628">
+<meta property="og:image:alt" content="Mboapay — Your money, our priority">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://mboapay.vercel.app/partage-x-1200x628.png">
+<meta name="twitter:image" content="https://mboapay.vercel.app/partage-en-1200x628.png">
+<meta name="twitter:image:alt" content="Mboapay — Your money, our priority">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="fr_FR">
 <meta name="twitter:title" content="Send money to Benin from Cameroon, Chad, Gabon, Congo-Brazzaville and the Central African Republic — Mboapay">
@@ -369,14 +371,44 @@ src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1" alt
     </footer>
   </div>
   <script>
-  // Suivi du clic sur tous les boutons/liens WhatsApp (pixel Meta)
+  // Suivi du clic sur tous les boutons/liens WhatsApp (pixel Meta).
+  // Un clic = un seul Lead : la pop-up est exclue de cette écoute déléguée
+  // (elle envoie le sien, catégorie cta_popup) et une garde anti-double
+  // bloque les clics répétés sur le même lien pendant 1 seconde.
+  // Aucun preventDefault : le lien WhatsApp fonctionne même si le pixel
+  // est bloqué ou absent. eventID unique par événement (préparation CAPI,
+  // aucun envoi serveur pour le moment).
   (function () {
+    function categorie(lien) {
+      if (lien.id === 'popup-wa-btn' || lien.closest('.popup-wa')) return 'cta_popup';
+      if (lien.closest('.barre-action') || lien.classList.contains('btn-wa-flottant')) return 'cta_floating';
+      if (lien.closest('footer, .pied')) return 'cta_footer';
+      if (lien.classList.contains('btn-groupe') || lien.classList.contains('btn-whatsapp')) return 'cta_hero';
+      return 'cta_inline';
+    }
+    window.mboapayLead = function (lien, cat) {
+      try {
+        var maintenant = Date.now();
+        if (lien) {
+          if (lien._mboapayLead && maintenant - lien._mboapayLead < 1000) return;
+          lien._mboapayLead = maintenant;
+        }
+        if (!window.fbq) return;
+        var langue = (document.documentElement.lang || 'fr').slice(0, 2).toLowerCase() === 'en' ? 'en' : 'fr';
+        var page = (location.pathname.split('/').pop() || '').replace(/\.html$/, '') || 'index';
+        var eventID = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+          : 'lead-' + maintenant + '-' + Math.random().toString(36).slice(2, 10);
+        fbq('track', 'Lead',
+          { content_name: page, content_category: cat || (lien ? categorie(lien) : 'cta_inline'), language: langue },
+          { eventID: eventID });
+      } catch (e) { /* le lien WhatsApp doit fonctionner quoi qu'il arrive */ }
+    };
     // Écoute déléguée : couvre aussi les boutons placés après ce script
     // (barre du bas, bouton flottant vert), sans double comptage de la pop-up.
     document.addEventListener('click', function (e) {
       var lien = e.target.closest ? e.target.closest('a[href*="wa.me"], a[href*="chat.whatsapp.com"]') : null;
-      if (!lien || lien.id === 'popup-wa-btn') return;
-      if (window.fbq) fbq('track', 'Lead');
+      if (!lien || lien.id === 'popup-wa-btn' || lien.closest('.popup-wa')) return;
+      window.mboapayLead(lien);
     });
   })();
   </script>
@@ -429,10 +461,10 @@ src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1" alt
   @media(min-width:640px){.popup-wa-fond{align-items:center}}
   </style>
   <div class="popup-wa-fond" id="popup-wa-fond">
-    <div class="popup-wa" role="dialog" aria-modal="true" aria-label="Today’s rate is waiting on WhatsApp">
+    <div class="popup-wa" role="dialog" aria-modal="true" aria-labelledby="popup-wa-titre">
       <button class="popup-wa-fermer" id="popup-wa-fermer" aria-label="Close">&times;</button>
       <span class="popup-wa-badge">Mboapay</span>
-      <h2>Today’s rate is waiting on WhatsApp</h2>
+      <h2 id="popup-wa-titre">Today’s rate is waiting on WhatsApp</h2>
       <p>Join the Mboapay group: today’s rate is published there. Send from Cameroon, Chad, Gabon, Congo-Brazzaville and the Central African Republic to 11 destinations, all treated equally.</p>
       <a class="popup-wa-btn" id="popup-wa-btn" href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY" target="_blank" rel="noopener">Join the WhatsApp group</a>
       <button class="popup-wa-plus-tard" id="popup-wa-plus-tard">Later</button>
@@ -447,14 +479,15 @@ src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1" alt
       fond.classList.add('visible');
       if (window.fbq) fbq('trackCustom', 'PopupWhatsAppAffiche');
       var btnFermer = document.getElementById('popup-wa-fermer');
-      if (btnFermer) btnFermer.focus();
+      if (btnFermer) { try { btnFermer.focus({ preventScroll: true }); } catch (e) { btnFermer.focus(); } }
     }, 10000);
     document.getElementById('popup-wa-fermer').addEventListener('click', fermer);
     document.getElementById('popup-wa-plus-tard').addEventListener('click', fermer);
     fond.addEventListener('click', function (e) { if (e.target === fond) fermer(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && fond.classList.contains('visible')) fermer(); });
     document.getElementById('popup-wa-btn').addEventListener('click', function () {
-      if (window.fbq) fbq('track', 'Lead');
+      // Exclu de l'écoute déléguée : ce Lead-ci est le seul pour la pop-up.
+      if (window.mboapayLead) window.mboapayLead(this, 'cta_popup');
     });
   })();
   </script>

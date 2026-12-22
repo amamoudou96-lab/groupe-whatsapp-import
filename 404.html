@@ -8,6 +8,15 @@
 <meta name="robots" content="noindex, follow">
 <meta name="theme-color" content="#07134F">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<meta property="og:title" content="Page introuvable — Mboapay">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mboapay.vercel.app/partage-x-1200x628.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="628">
+<meta property="og:image:alt" content="Mboapay — Votre argent, notre priorité">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mboapay.vercel.app/partage-x-1200x628.png">
+<meta name="twitter:image:alt" content="Mboapay — Votre argent, notre priorité">
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -68,11 +77,25 @@ src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1"
   <p>Mboapay — <a href="/">Accueil</a> · <a href="/en.html" lang="en">Home</a> · <a href="https://wa.me/2347074092831" target="_blank" rel="noopener">WhatsApp : +234 707 409 2831</a></p>
 </footer>
 <script>
-// Meme suivi Lead que les autres pages : un clic WhatsApp = un Lead.
+// Meme suivi Lead que les autres pages : un clic WhatsApp = un seul Lead,
+// garde anti-double de 1 seconde par lien, aucun preventDefault (le lien
+// fonctionne meme si le pixel est bloque). eventID unique (preparation
+// CAPI, aucun envoi serveur). content_name fixe : sur une 404, l'URL
+// demandee n'est pas le nom de la page.
 document.addEventListener('click', function (e) {
   var lien = e.target.closest ? e.target.closest('a[href*="wa.me"], a[href*="chat.whatsapp.com"]') : null;
   if (!lien || lien.id === 'popup-wa-btn') { return; }
-  if (typeof fbq === 'function') { fbq('track', 'Lead'); }
+  try {
+    var maintenant = Date.now();
+    if (lien._mboapayLead && maintenant - lien._mboapayLead < 1000) { return; }
+    lien._mboapayLead = maintenant;
+    if (typeof fbq !== 'function') { return; }
+    var eventID = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+      : 'lead-' + maintenant + '-' + Math.random().toString(36).slice(2, 10);
+    fbq('track', 'Lead',
+      { content_name: '404', content_category: lien.closest('footer') ? 'cta_footer' : 'cta_inline', language: 'fr' },
+      { eventID: eventID });
+  } catch (err) { /* le lien WhatsApp doit fonctionner quoi qu'il arrive */ }
 });
 </script>
 </body>
