@@ -105,8 +105,7 @@ fbq('init', '1828137934892724');
 fbq('track', 'PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1"
-/></noscript>
+src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1" alt="" /></noscript>
 <!-- End Meta Pixel Code -->
 <style>
   :root {
@@ -291,7 +290,9 @@ src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1"
       <p class="langue"><a href="togo-en.html" lang="en" aria-label="View this page in English">English</a></p>
     </header>
 
-    <span class="badge">Mboapay · <img class="badge-drapeau" src="drapeaux/tg.svg" alt="Drapeau du Togo"> Togo</span>
+  <main>
+
+    <span class="badge">Mboapay · <img class="badge-drapeau" src="drapeaux/tg.svg" alt="Drapeau du Togo" width="29" height="18"> Togo</span>
     <h1>Envoyer de l’argent du Cameroun, du Tchad, du Gabon, du Congo et de la Centrafrique au Togo. <span class="souligne">Reçu en quelques minutes en Mobile Money.</span></h1>
     <p class="sous-titre">Avec Mboapay, tu paies en F CFA et ton destinataire reçoit en Franc CFA (F CFA) sur Mobile Money au Togo. Moyens de réception : Mixx by Yas, Moov Money.</p>
 
@@ -353,7 +354,9 @@ src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1"
       <p style="margin:6px 0 0"><a href="/" style="color:#07134F;font-weight:700">← Retour à l’accueil</a></p>
     </nav>
 
-<footer class="pied">
+</main>
+
+  <footer class="pied">
       <p class="pied-nom">Mbo<span>apay</span></p>
       <p class="pied-slogan">Votre argent, notre priorité</p>
       <a class="pied-whatsapp" href="https://wa.me/2347074092831?text=Bonjour%20Mboapay%2C%20je%20veux%20%C3%A9changer%20des%20F%20CFA."><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="vertical-align:-4px"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4V5a2 2 0 0 1 2-2Z" fill="currentColor"/></svg>WhatsApp : +234 707 409 2831</a>
@@ -362,11 +365,13 @@ src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1"
     </footer>
   </div>
   <script>
-  // Suivi du clic sur le bouton WhatsApp (pixel Meta)
+  // Suivi du clic sur tous les boutons/liens WhatsApp (pixel Meta)
   (function () {
-    var bouton = document.querySelector('.btn-groupe');
-    if (!bouton) return;
-    bouton.addEventListener('click', function () {
+    // Écoute déléguée : couvre aussi les boutons placés après ce script
+    // (barre du bas, bouton flottant vert), sans double comptage de la pop-up.
+    document.addEventListener('click', function (e) {
+      var lien = e.target.closest ? e.target.closest('a[href*="wa.me"], a[href*="chat.whatsapp.com"]') : null;
+      if (!lien || lien.id === 'popup-wa-btn') return;
       if (window.fbq) fbq('track', 'Lead');
     });
   })();
@@ -381,8 +386,9 @@ src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1"
       entrees.forEach(function (entree) {
         if (entree.isIntersecting) { entree.target.classList.add('visible'); observateur.unobserve(entree.target); }
       });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.01 });
     cartes.forEach(function (c) { observateur.observe(c); });
+    setTimeout(toutAfficher, 1500);
   })();
   </script>
   <script>
