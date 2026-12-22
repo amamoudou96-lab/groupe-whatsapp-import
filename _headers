@@ -1,0 +1,128 @@
+# Mboapay - en-tetes de securite et de cache pour Cloudflare Pages.
+# Fichier lu par Cloudflare Pages a la racine du site publie.
+# Il est ignore par Vercel et GitHub Pages (aucun effet la-bas).
+# Cache HTML court (5 min) + stale-while-revalidate 24 h :
+# le visiteur voit vite la page, meme en connexion lente, et la
+# version fraiche arrive en arriere-plan.
+# Images : 7 jours immutable (demande P1). Si un logo change,
+# changer aussi son nom de fichier ou attendre l'expiration.
+
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+
+/
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/*.html
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+# URLs sans extension servies par Cloudflare Pages (ex. /nigeria)
+
+/en
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/benin
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/benin-en
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/burkina-faso
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/burkina-faso-en
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/canada
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/canada-en
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/cote-divoire
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/cote-divoire-en
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/etats-unis
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/etats-unis-en
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/maroc
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/maroc-en
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/mentions-legales
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/mentions-legales-en
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/niger
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/niger-en
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/nigeria
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/nigeria-en
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/senegal
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/senegal-en
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/togo
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/togo-en
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/union-europeenne
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/union-europeenne-en
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/*.xml
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/*.txt
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/*.png
+  Cache-Control: public, max-age=604800, immutable
+
+/*.jpg
+  Cache-Control: public, max-age=604800, immutable
+
+/*.jpeg
+  Cache-Control: public, max-age=604800, immutable
+
+/*.svg
+  Cache-Control: public, max-age=604800, immutable
+
+/*.webp
+  Cache-Control: public, max-age=604800, immutable
+
+/*.ico
+  Cache-Control: public, max-age=604800, immutable
+
+/*.gif
+  Cache-Control: public, max-age=604800, immutable
+
+/drapeaux/*
+  Cache-Control: public, max-age=604800, immutable

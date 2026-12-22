@@ -1,0 +1,14 @@
+# Mboapay - fichiers internes a ne pas publier sur Cloudflare.
+# Note honnete : Cloudflare Pages (connexion Git) peut ignorer ce
+# fichier ; .assetsignore couvre Workers. Verifier la liste des
+# fichiers deployes apres le premier deploiement (voir le guide).
+# NE JAMAIS exclure logo-mboapay.png ni les images du site :
+# aucune regle *.png / *.jpg / *.svg ici, volontairement.
+apercu-*.html
+scene-*.html
+app-mobile/
+.github/
+*.md
+.DS_Store
+node_modules/
+!logo-mboapay.png
