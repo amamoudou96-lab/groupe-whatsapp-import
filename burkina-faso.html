@@ -367,11 +367,12 @@ src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1" alt
   <script>
   // Suivi du clic sur tous les boutons/liens WhatsApp (pixel Meta)
   (function () {
-    var boutons = document.querySelectorAll('a[href*="wa.me"], a[href*="chat.whatsapp.com"]:not(#popup-wa-btn)');
-    boutons.forEach(function (bouton) {
-      bouton.addEventListener('click', function () {
-        if (window.fbq) fbq('track', 'Lead');
-      });
+    // Écoute déléguée : couvre aussi les boutons placés après ce script
+    // (barre du bas, bouton flottant vert), sans double comptage de la pop-up.
+    document.addEventListener('click', function (e) {
+      var lien = e.target.closest ? e.target.closest('a[href*="wa.me"], a[href*="chat.whatsapp.com"]') : null;
+      if (!lien || lien.id === 'popup-wa-btn') return;
+      if (window.fbq) fbq('track', 'Lead');
     });
   })();
   </script>

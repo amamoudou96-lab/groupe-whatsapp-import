@@ -220,9 +220,13 @@ def main():
                 if data.get("url") != expected_url:
                     errors.append(f"{fn}: JSON-LD url={data.get('url')} != {expected_url}")
 
-        # Meta Pixel Lead tracking + IntersectionObserver fallback
-        if 'a[href*="wa.me"], a[href*="chat.whatsapp.com"]:not(#popup-wa-btn)' not in raw:
-            errors.append(f"{fn}: incomplete WhatsApp Lead tracking selector")
+        # Meta Pixel Lead tracking: delegated document click listener, so it
+        # also covers buttons placed after the script (bottom bar, floating
+        # WhatsApp button); popup button excluded (it has its own listener).
+        if "document.addEventListener('click'" not in raw \
+                or 'closest(\'a[href*="wa.me"], a[href*="chat.whatsapp.com"]\')' not in raw \
+                or "lien.id === 'popup-wa-btn'" not in raw:
+            errors.append(f"{fn}: incomplete WhatsApp Lead tracking (delegated listener)")
         if "setTimeout(toutAfficher" not in raw:
             errors.append(f"{fn}: missing IntersectionObserver fallback timeout")
 
