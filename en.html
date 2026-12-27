@@ -166,592 +166,188 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=1828137934892724&ev=PageView&noscript=1" alt="" /></noscript>
 <!-- End Meta Pixel Code -->
 <style>
-  :root {
-    --navy:#07134F; --creme:#FBF6EE; --or:#FFC629;
-    --texte:#0A1445; --gris:#4B5563; --bord:#E7E0D2;
-    --or-pale:#FFF3D6; --vert-confiance:#00B894; --blanc:#ffffff; --rayon:24px;
-    --bleu-clair:#E7F0FF; --bleu-clair-bord:#B9D2F5; --peau:#E8B48C;
-    --navy-rgb:7 19 79; --or-rgb:255 198 41; --creme-rgb:251 246 238;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: "Inter", system-ui, sans-serif; background: var(--creme); color: var(--texte); line-height: 1.55; overflow-x: hidden; }
-  .bandeau-top { height: 6px; background: var(--or); }
-  .page { max-width: 520px; margin: 0 auto; padding: 20px 18px 120px; text-align: center; position: relative; z-index: 1; perspective: 1200px; }
-  .logo-carte { background: var(--blanc); border: 2px solid var(--navy); border-radius: var(--rayon); box-shadow: 6px 6px 0 rgba(var(--navy-rgb),.15); padding: 16px; margin-bottom: 26px; }
-  .logo-carte img { max-width: 460px; width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 18px; }
-  .badge { display: inline-block; background: var(--or); color: var(--navy); font-weight: 800; font-size: 0.85rem; padding: 6px 16px; border-radius: 999px; margin-bottom: 16px; box-shadow: 0 3px 0 var(--navy); animation: flotte 4s ease-in-out 1s infinite; }
-  h1 { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--navy); font-size: 2rem; line-height: 1.15; margin-bottom: 12px; }
-  .souligne { background: var(--or); -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 .12em; border-radius: .18em; }
-  .sous-titre { color: var(--gris); font-weight: 600; font-size: 1.05rem; margin-bottom: 24px; }
-  .promesse { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--navy); font-weight: 800; font-size: 1.35rem; line-height: 1.25; margin-bottom: 14px; }
-  .destinations { text-align: left; list-style: none; margin: 0 0 14px; padding: 0; }
-  .destinations li { font-size: 1rem; line-height: 1.5; margin-bottom: 8px; }
-  .destinations strong { color: var(--navy); }
-  .delai { color: var(--gris); font-weight: 700; font-size: .92rem; margin-bottom: 24px; }
-
-  .btn-groupe {
-    display: block; width: 100%; text-decoration: none;
-    background: var(--or); color: var(--navy);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-weight: 800; font-size: 1.25rem;
-    border: 2px solid var(--navy); border-radius: 999px; padding: 18px 14px;
-    box-shadow: 5px 5px 0 var(--navy); margin-bottom: 14px;
-    animation: pulse 1.8s ease-in-out 1.1s infinite;
-  }
-  @keyframes pulse {
-    0% { box-shadow: 5px 5px 0 var(--navy), 0 0 0 0 rgba(var(--or-rgb), 0.55); transform: scale(1); }
-    50% { box-shadow: 5px 5px 0 var(--navy), 0 0 0 14px rgba(var(--or-rgb), 0); transform: scale(1.02); }
-    100% { box-shadow: 5px 5px 0 var(--navy), 0 0 0 0 rgba(var(--or-rgb), 0); transform: scale(1); }
-  }
-  @keyframes rebond {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(6px); }
-  }
-  .indice { font-weight: 800; color: var(--navy); margin-bottom: 8px; animation: rebond 1.2s ease-in-out 1.2s infinite; }
-  @media (prefers-reduced-motion: reduce) {
-    .btn-groupe, .indice, .logo-carte, .logo-carte img, .badge, h1, .sous-titre, .rassure, .avantages, .pied, .drapeaux, .scene, .anneau, .fleche-echange, .billet-f, .billet-n, .billet-flip-f, .billet-flip-n, .perso-f, .perso-n, .drapeau-option, .drapeau-carte, .barre-action a { animation: none !important; }
-  .avantages, .drapeaux, .scene, .pied { opacity: 1 !important; }
-    .forme { display: none; }
-    .avantages { transition: none !important; }
-    .barre-action { transition: none !important; }
-  }
-  .btn-groupe:active { transform: translate(2px,2px); box-shadow: 3px 3px 0 var(--navy); }
-  .btn-whatsapp {
-    display: block; width: 100%; text-decoration: none;
-    background: var(--vert-confiance); color: var(--navy);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-weight: 800; font-size: 1.15rem;
-    border: 2px solid var(--navy); border-radius: 999px; padding: 16px 14px;
-    box-shadow: 5px 5px 0 var(--navy); margin-bottom: 12px;
-  }
-  .btn-whatsapp:active { transform: translate(2px,2px); box-shadow: 3px 3px 0 var(--navy); }
-  .ligne-taux { color: var(--gris); font-weight: 700; font-size: .92rem; margin-bottom: 22px; }
-  .confiance { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 26px; padding: 0; }
-  .confiance li { display: inline-flex; align-items: center; gap: 6px; background: var(--blanc); border: 1.5px solid var(--bord); border-radius: 999px; padding: 7px 12px; font-size: .85rem; font-weight: 700; color: var(--navy); }
-  .confiance svg { flex: none; }
-  .avantages { text-align: left; background: var(--blanc); border: 2px solid var(--navy); border-radius: var(--rayon); box-shadow: 6px 6px 0 rgba(var(--navy-rgb),.15); padding: 20px; margin-bottom: 22px; transition: transform .25s ease, box-shadow .25s ease; opacity: 0; }
-  @media (hover: hover) and (pointer: fine) {
-    .avantages:hover { transform: translateY(-4px) rotateX(-3deg); box-shadow: 8px 12px 0 rgba(var(--navy-rgb),.15); }
-  }
-  .avantages h2 { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--navy); font-size: 1.15rem; margin-bottom: 10px; }
-  .avantages ul { list-style: none; }
-  .avantages li { padding: 7px 0 7px 30px; position: relative; font-size: 0.95rem; font-weight: 600; }
-  .avantages li::before { content: "\2713"; position: absolute; left: 0; top: 7px; width: 22px; height: 22px; border-radius: 50%; background: var(--or); color: var(--navy); font-weight: 800; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; }
-  .etapes { list-style: none; counter-reset: etape; }
-  .etapes li { padding: 7px 0 7px 40px; position: relative; font-size: 0.95rem; font-weight: 600; }
-  .etapes li::before { counter-increment: etape; content: counter(etape); position: absolute; left: 0; top: 7px; width: 26px; height: 26px; border-radius: 50%; background: var(--navy); color: var(--blanc); font-weight: 800; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; }
-  .pied { background: var(--navy); border: 2px solid var(--navy); border-radius: var(--rayon); box-shadow: 6px 6px 0 rgba(var(--navy-rgb),.15); padding: 22px 18px 18px; text-align: center; opacity: 0; }
-  .pied-nom { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--blanc); font-size: 1.5rem; font-weight: 800; line-height: 1.1; margin: 0 0 2px; }
-  .pied-nom span { color: var(--or); }
-  .pied-slogan { color: var(--bleu-clair); font-size: .9rem; font-weight: 700; margin: 0 0 14px; }
-  .pied-whatsapp { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 20px; background: var(--or); color: var(--navy); border-radius: 999px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: 1rem; font-weight: 800; text-decoration: none; }
-  .pied-lien { margin: 12px 0 14px; }
-  .pied-lien a { color: var(--blanc); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-  .pied-legal { border-top: 1px solid rgba(255,255,255,.25); padding-top: 12px; font-size: .78rem; font-weight: 600; color: rgba(255,255,255,.75); margin: 0; }
-  .pied-legal a { color: var(--blanc); }
-  @keyframes entree3d {
-    from { opacity: 0; transform: perspective(900px) rotateX(16deg) translateZ(-70px) translateY(22px); }
-    to { opacity: 1; transform: perspective(900px) rotateX(0deg) translateZ(0) translateY(0); }
-  }
-  @keyframes bouge-pays {
-    0%, 100% { transform: translate(0, 0); }
-    25% { transform: translate(2px, -3px); }
-    50% { transform: translate(-2px, -1px); }
-    75% { transform: translate(1px, 2px); }
-  }
-  @keyframes pop-pastille {
-    from { opacity: 0; transform: scale(.7) translateY(6px); }
-    to { opacity: 1; transform: scale(1) translateY(0); }
-  }
-  @keyframes flotte {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-4px); }
-  }
-  @keyframes derive3d {
-    0%, 100% { transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg); }
-    33% { transform: translate3d(18px, -26px, 60px) rotateX(10deg) rotateY(-12deg); }
-    66% { transform: translate3d(-14px, 18px, -40px) rotateX(-8deg) rotateY(10deg); }
-  }
-  .decor { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; perspective: 900px; }
-  .forme { position: absolute; border-radius: 50%; opacity: .20; }
-  .forme-f1 { width: 220px; height: 220px; left: -70px; top: 12%; background: radial-gradient(circle, var(--or), transparent 70%); animation: derive3d 14s ease-in-out infinite; }
-  .forme-f2 { width: 260px; height: 260px; right: -90px; top: 48%; background: radial-gradient(circle, var(--navy), transparent 70%); opacity: .12; animation: derive3d 18s ease-in-out -6s infinite; }
-  .forme-f3 { width: 140px; height: 140px; left: 8%; bottom: -40px; background: radial-gradient(circle, var(--or), transparent 70%); opacity: .14; animation: derive3d 16s ease-in-out -3s infinite; }
-  .scene { position: relative; background: var(--blanc); border: 2px solid var(--navy); border-radius: var(--rayon); box-shadow: 6px 6px 0 rgba(var(--navy-rgb),.15); padding: 18px 16px 14px; margin-bottom: 22px; overflow: hidden; opacity: 0; }
-  .scene h2 { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--navy); font-size: 1.15rem; margin-bottom: 4px; text-align: center; }
-  .scene svg { width: 100%; height: auto; display: block; }
-  .scene svg text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
-  .scene-legende { text-align: center; color: var(--texte); font-weight: 600; font-size: .9rem; margin: 10px 0 0; }
-  .drapeaux { background: var(--blanc); border: 2px solid var(--navy); border-radius: var(--rayon); box-shadow: 6px 6px 0 rgba(var(--navy-rgb),.15); padding: 16px 14px 18px; margin-bottom: 22px; opacity: 0; }
-  .drapeaux-titre { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--navy); font-size: 1.05rem; font-weight: 800; margin-bottom: 12px; }
-  .drapeaux-intro { font-size: .9rem; color: var(--gris); font-weight: 700; margin-bottom: 6px; }
-  .drapeaux-groupe-bloc { margin: 0 0 8px; }
-  .drapeaux-groupe { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--navy); font-size: .95rem; font-weight: 800; margin: 10px 0 0; padding: 10px 14px; background: var(--creme); border: 1.5px solid var(--bord); border-radius: 14px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
-  .drapeaux-groupe::-webkit-details-marker { display: none; }
-  .drapeaux-groupe::after { content: "\25BE"; color: var(--navy); font-size: 1.1rem; }
-  details[open] .drapeaux-groupe::after { content: "\25B4"; }
-  .drapeaux-compte { color: var(--gris); font-weight: 700; font-size: .8rem; margin-left: auto; margin-right: 10px; }
-  .drapeaux-groupe-bloc .drapeaux-liste { margin-top: 10px; }
-  .drapeaux-liste { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .drapeaux-liste .drapeau:only-child { grid-column: 1 / -1; }
-  .drapeau { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4px; background: var(--creme); border: 1.5px solid var(--bord); border-radius: 16px; padding: 12px 10px; min-width: 0; }
-  .drapeau-icone { font-size: 1.9rem; line-height: 1.2; }
-  img.drapeau-icone { width: 34px; height: 25px; object-fit: cover; border-radius: 4px; }
-  .drapeau-nom { font-weight: 800; color: var(--navy); font-size: .85rem; }
-  a.drapeau { color: inherit; text-decoration: none; }
-  a.drapeau:hover .drapeau-nom, a.drapeau:active .drapeau-nom { text-decoration: underline; }
-  .drapeau-monnaie { font-weight: 700; color: var(--gris); font-size: .8rem; line-height: 1.35; }
-  .drapeau-options { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 4px; }
-  .drapeau-option { background: var(--bleu-clair); color: var(--navy); font-size: .75rem; font-weight: 700; line-height: 1.3; padding: 4px 9px; border: 1px solid var(--bleu-clair-bord); border-radius: 999px; }
-  .drapeaux-groupe-bloc[open] .drapeau-option { animation: pop-pastille .4s cubic-bezier(.2,.7,.3,1.4) backwards; }
-  .drapeaux-groupe-bloc[open] .drapeau-option:nth-child(1) { animation-delay: .1s; }
-  .drapeaux-groupe-bloc[open] .drapeau-option:nth-child(2) { animation-delay: .2s; }
-  .drapeaux-groupe-bloc[open] .drapeau-option:nth-child(3) { animation-delay: .3s; }
-  .drapeaux-groupe-bloc[open] .drapeau-option:nth-child(4) { animation-delay: .4s; }
-  .anneau { transform-box: fill-box; transform-origin: center; opacity: 0; animation: pulse-point 2s ease-out infinite; }
-  @keyframes pulse-point { 0% { transform: scale(1); opacity: .6; } 100% { transform: scale(2.4); opacity: 0; } }
-  .drapeau-carte { font-size: 13px; paint-order: stroke; stroke: var(--blanc); stroke-width: 2.5px; animation: bouge-pays 6s ease-in-out infinite; }
-  .fleche-echange { animation: glisse 2.4s ease-in-out infinite alternate; }
-  @keyframes glisse { from { transform: translateX(-6px); } to { transform: translateX(6px); } }
-  .billet-f { animation: echange-f 2.4s ease-in-out infinite alternate; }
-  .billet-n { animation: echange-n 2.4s ease-in-out infinite alternate; }
-  @keyframes echange-f { 0% { transform: translate(178px, 214px) rotate(-4deg); } 50% { transform: translate(218px, 196px) rotate(-4deg); } 100% { transform: translate(258px, 214px) rotate(-4deg); } }
-  @keyframes echange-n { 0% { transform: translate(258px, 240px) rotate(4deg); } 50% { transform: translate(218px, 222px) rotate(4deg); } 100% { transform: translate(178px, 240px) rotate(4deg); } }
-  .perso-f { animation: flotte 4s ease-in-out 1s infinite; }
-  .perso-n { animation: flotte 4s ease-in-out 3s infinite; }
-  .billet-flip-f, .billet-flip-n { transform-box: fill-box; transform-origin: center; animation: flip-billet 2.4s ease-in-out infinite alternate; }
-  @keyframes flip-billet { 0%, 100% { transform: perspective(500px) rotateY(0deg); } 50% { transform: perspective(500px) rotateY(80deg); } }
-
-  :focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
-  .langue { text-align: right; margin-bottom: 10px; }
-  .entete { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
-  .entete-logo { display: block; flex: 0 1 auto; min-width: 0; }
-  .entete-logo img { height: 44px; width: auto; max-width: 230px; display: block; }
-  .entete .langue { margin-bottom: 0; flex: 0 0 auto; }
-  .langue a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 8px 16px; border: 1.5px solid var(--navy); border-radius: 999px; background: var(--blanc); color: var(--navy); font-weight: 800; font-size: .9rem; text-decoration: none; }
-  .faq details { border-top: 1.5px solid var(--bord); padding: 4px 0; }
-  .faq details:first-of-type { border-top: none; }
-  .faq summary { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--navy); font-weight: 800; font-size: 1rem; cursor: pointer; padding: 10px 28px 10px 0; position: relative; list-style: none; min-height: 44px; display: flex; align-items: center; }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: "\25BE"; color: var(--navy); position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
-  .faq details[open] summary::after { content: "\25B4"; }
-  .faq p { font-size: .95rem; font-weight: 600; padding: 0 0 8px; }
-  .drapeaux, .avantages { margin-bottom: 28px; }
-  .avantages h2, .drapeaux h2 { font-size: 1.35rem; }
-  .barre-action { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; justify-content: center; transition: transform .3s ease; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: linear-gradient(to top, rgba(var(--creme-rgb),.97), rgba(var(--creme-rgb),.85)); border-top: 1.5px solid var(--bord); }
-  .barre-action a { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; max-width: 488px; min-height: 48px; background: var(--or); color: var(--navy); border: 2px solid var(--navy); border-radius: 999px; box-shadow: 4px 4px 0 rgba(var(--navy-rgb),.25); font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: 1.05rem; font-weight: 800; text-decoration: none; }
-  .barre-action.barre-masquee { transform: translateY(110%); }
-  @media (max-width: 600px) {
-    .logo-carte { padding: 12px; }
-    .logo-carte img { max-width: 210px; }
-  }
-  .avantages.visible, .drapeaux.visible, .scene.visible, .pied.visible { opacity: 1; }
-  .avantages.visible { animation: entree3d .7s cubic-bezier(.2,.7,.3,1.15) .56s backwards; }
-  .drapeaux.visible { animation: entree3d .7s cubic-bezier(.2,.7,.3,1.15) .6s backwards; }
-  .scene.visible { animation: entree3d .7s cubic-bezier(.2,.7,.3,1.15) backwards; }
-  .pied.visible { animation: entree3d .7s cubic-bezier(.2,.7,.3,1.15) .64s backwards; }
-
-  /* ===== Vue ordinateur : mise en page élargie (mobile inchangé) ===== */
-  @media (min-width: 700px) and (max-width: 1023px) {
-    .page { max-width: 720px; padding: 28px 28px 120px; }
-    .drapeaux-liste { grid-template-columns: repeat(3, 1fr); }
-    .drapeaux-liste .drapeau:only-child { grid-column: span 2; }
-    .btn-groupe, .btn-whatsapp { max-width: 560px; margin-left: auto; margin-right: auto; }
-  }
-  @media (min-width: 1024px) {
-    .page { max-width: 1180px; padding: 36px 40px 130px; }
-    .entete { margin-bottom: 30px; }
-    .entete-logo img { height: 58px; max-width: 300px; }
-    .badge { font-size: .95rem; padding: 8px 20px; }
-    h1 { font-size: 3rem; line-height: 1.12; max-width: 940px; margin-left: auto; margin-right: auto; }
-    .promesse { font-size: 1.7rem; }
-    .sous-titre { font-size: 1.15rem; }
-    .destinations { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 940px; margin: 0 auto 16px; }
-    .destinations li { background: var(--blanc); border: 1.5px solid var(--bord); border-radius: 18px; padding: 16px 18px; margin-bottom: 0; font-size: 1.02rem; box-shadow: 4px 4px 0 rgba(var(--navy-rgb),.10); }
-    .delai { margin-bottom: 28px; }
-    .btn-groupe, .btn-whatsapp { max-width: 580px; margin-left: auto; margin-right: auto; }
-    .btn-groupe { font-size: 1.35rem; padding: 20px 18px; }
-    .btn-whatsapp { font-size: 1.22rem; padding: 18px 18px; }
-    .confiance { margin-bottom: 36px; }
-    .confiance li { font-size: .92rem; padding: 9px 16px; }
-    .scene { max-width: 880px; margin-left: auto; margin-right: auto; padding: 26px 28px 20px; margin-bottom: 32px; }
-    .scene h2 { font-size: 1.6rem; }
-    .scene-legende { font-size: 1rem; }
-    .drapeaux { padding: 30px 32px 26px; margin-bottom: 32px; }
-    .drapeaux-titre { font-size: 1.6rem; text-align: center; }
-    .drapeaux-intro { font-size: 1rem; max-width: 880px; margin: 0 auto 14px; text-align: center; }
-    .drapeaux-liste { grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .drapeaux-liste .drapeau:only-child { grid-column: span 2; }
-    .drapeau { padding: 18px 14px; border-radius: 20px; transition: transform .2s ease, box-shadow .2s ease; }
-    a.drapeau:hover { transform: translateY(-4px); box-shadow: 5px 6px 0 rgba(var(--navy-rgb),.14); border-color: var(--navy); }
-    img.drapeau-icone { width: 46px; height: 34px; }
-    .drapeau-nom { font-size: 1rem; }
-    .drapeau-monnaie { font-size: .88rem; }
-    .avantages { padding: 30px 34px; margin-bottom: 32px; }
-    .avantages h2, .drapeaux h2 { font-size: 1.6rem; }
-    .etapes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    .etapes li { background: var(--bleu-clair); border-radius: 18px; padding: 52px 18px 18px; font-size: 1rem; }
-    .etapes li::before { top: 16px; left: 18px; width: 30px; height: 30px; }
-    .avantages ul { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 34px; }
-    .avantages li { font-size: 1rem; }
-    .faq { display: grid; grid-template-columns: 1fr 1fr; column-gap: 44px; }
-    .faq h2 { grid-column: 1 / -1; }
-    .pied { padding: 34px 30px 26px; }
-    .barre-action a { max-width: 580px; }
-  }
+:root{--noir:#050505;--carte:#141417;--carte2:#1c1c20;--citron:#c8ff00;--blanc:#fff;--gris:#9ca3af;--bord:#26262b;--wa:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--noir);color:var(--blanc);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(5,5,5,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--bord)}
+.nav{display:flex;align-items:center;gap:18px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:24px;letter-spacing:-.5px}
+.logo .eclair{background:var(--citron);color:#000;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:21px}
+.logo b{color:var(--citron);font-weight:900}
+.menu{display:flex;gap:26px;margin-left:auto;color:#d6d6da;font-weight:600;font-size:15px}
+.menu a:hover{color:var(--citron)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--citron);color:#000;font-weight:800;border-radius:999px;padding:15px 28px;font-size:16px;border:2px solid var(--citron);transition:transform .15s,box-shadow .15s;cursor:pointer;text-align:center}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(200,255,0,.28)}
+.btn:active{transform:scale(.98)}
+.btn.secondaire{background:transparent;color:var(--blanc);border-color:#3a3a41}
+.btn.secondaire:hover{border-color:var(--citron);color:var(--citron);box-shadow:none}
+.btn.petit{padding:10px 20px;font-size:14px;margin-left:auto}
+.hero{padding:150px 0 70px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(200,255,0,.16),transparent 65%);top:-260px;right:-160px;pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:54px;align-items:center;position:relative}
+.surtitre{color:var(--citron);font-size:13px;font-weight:800;letter-spacing:3.5px;text-transform:uppercase;margin-bottom:18px}
+h1{font-size:clamp(40px,6.2vw,72px);line-height:1.02;letter-spacing:-1.6px;font-weight:900}
+h1 .citron,h2 .citron{color:var(--citron)}
+.hero p.lead{color:var(--gris);font-size:19px;margin:24px 0 32px;max-width:560px}
+.cta-rangee{display:flex;gap:14px;flex-wrap:wrap}
+.confiance{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;color:#cfcfd4;font-size:14.5px;font-weight:600}
+.confiance span:before{content:"✓ ";color:var(--citron);font-weight:900}
+.telephone{background:#0d0d0f;border:1px solid #2c2c32;border-radius:42px;padding:14px;max-width:380px;margin:0 auto;width:100%;box-shadow:0 34px 90px rgba(0,0,0,.65),0 0 0 6px #151517}
+.ecran{background:#0b141a;border-radius:32px;overflow:hidden}
+.ecran-tete{background:#1f2c34;padding:16px 18px;display:flex;gap:12px;align-items:center}
+.avatar{background:var(--citron);color:#000;font-weight:900;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:19px;flex:none}
+.ecran-tete b{display:block;font-size:16px}.ecran-tete small{color:#aebac1}
+.ecran-corps{padding:20px 16px 24px;display:grid;gap:12px;background:radial-gradient(circle at 20% 0,rgba(200,255,0,.07),transparent 55%)}
+.bulle{background:#1f2c34;border-radius:4px 16px 16px 16px;padding:13px 15px;font-size:14.5px;max-width:92%}
+.bulle.moi{background:#005c4b;border-radius:16px 4px 16px 16px;justify-self:end}
+.bulle b{color:var(--citron)}
+.bulle small{display:block;text-align:right;color:#aebac1;margin-top:5px}
+.bandeau{border-block:1px solid var(--bord);padding:20px 0;overflow:hidden}
+.bandeau-titre{text-align:center;color:var(--gris);letter-spacing:3px;font-size:12px;font-weight:800;text-transform:uppercase;margin-bottom:14px}
+.defile{display:flex;gap:44px;width:max-content;animation:defile 42s linear infinite;font-weight:800;font-size:18px;color:#e8e8ea;white-space:nowrap}
+.defile span i{font-style:normal;margin-right:9px}
+@keyframes defile{to{transform:translateX(-50%)}}
+section{padding:82px 0}
+h2{font-size:clamp(32px,4.6vw,52px);line-height:1.08;letter-spacing:-1.2px;font-weight:900;max-width:760px}
+.sous{color:var(--gris);font-size:17.5px;margin:18px 0 40px;max-width:680px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat,.carte{background:var(--carte);border:1px solid var(--bord);border-radius:26px;padding:28px}
+.stat .chiffre{color:var(--citron);font-size:clamp(34px,4vw,50px);font-weight:900;letter-spacing:-1px}
+.stat p{color:var(--gris);font-weight:600;margin-top:4px}
+.expediteurs{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:44px}
+.expediteur{background:linear-gradient(160deg,#1a1d10,var(--carte));border:1px solid #39400f;border-radius:24px;padding:24px 16px;text-align:center;font-weight:800}
+.expediteur .drapeau{font-size:42px;display:block;margin-bottom:10px}
+.region{margin:38px 0 16px;display:flex;align-items:baseline;gap:14px}
+.region h3{font-size:24px;font-weight:900}.region span{color:var(--citron);font-weight:700;font-size:14px}
+.grille{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.dest{background:var(--carte);border:1px solid var(--bord);border-radius:24px;padding:22px;display:block;transition:border-color .15s,transform .15s}
+a.dest:hover{border-color:var(--citron);transform:translateY(-3px)}
+.dest .drapeau{font-size:36px;display:block;margin-bottom:12px}
+.dest b{font-size:18px;display:block}
+.dest .devise{color:#d8d8dc;font-size:14.5px;margin-top:5px}
+.dest .moyen{color:var(--gris);font-size:13.5px;margin-top:7px}
+.dest .fleche{color:var(--citron);font-weight:900;margin-top:12px;display:block}
+.dest.bientot{opacity:.72;border-style:dashed}
+.etapes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.etape{background:var(--carte);border:1px solid var(--bord);border-radius:28px;padding:32px}
+.etape .num{color:var(--citron);font-size:44px;font-weight:900;letter-spacing:-1px}
+.etape h3{font-size:21px;margin:14px 0 10px}
+.etape p{color:var(--gris)}
+.cartes{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.carte .icone{background:#22241a;color:var(--citron);width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:25px;margin-bottom:18px}
+.carte h3{font-size:19px;margin-bottom:9px}.carte p{color:var(--gris);font-size:15px}
+details{background:var(--carte);border:1px solid var(--bord);border-radius:22px;padding:22px 26px;margin-bottom:12px}
+summary{font-weight:800;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--citron);font-size:24px;line-height:1}
+details[open ] summary:after{content:"–"}
+details p{color:var(--gris);margin-top:14px;overflow-wrap:anywhere}
+.final{background:linear-gradient(150deg,#171a08,#0d0d0f 60%);border:1px solid #39400f;border-radius:36px;padding:60px 34px;text-align:center}
+.final h2{margin:0 auto}.final p{color:var(--gris);margin:18px auto 32px;max-width:560px;font-size:17.5px}
+footer{border-top:1px solid var(--bord);padding:58px 0 110px;color:var(--gris)}
+.pied{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px}
+.pied h4{color:var(--blanc);margin-bottom:16px;font-size:16px}
+.pied a{display:block;margin-bottom:11px}.pied a:hover{color:var(--citron)}
+.copyright{border-top:1px solid var(--bord);margin-top:42px;padding-top:24px;font-size:14px}
+.flottant{position:fixed;right:20px;bottom:22px;z-index:60;background:var(--wa);color:#fff;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;box-shadow:0 14px 36px rgba(0,0,0,.55);animation:pulse 2.2s infinite}
+.flottant svg{width:32px;height:32px;fill:#fff}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.45)}70%{box-shadow:0 0 0 17px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+#popup-wa-fond{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.72);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:20px}
+#popup-wa-fond.visible{display:flex}
+.popup{background:var(--carte2);border:1px solid #34343b;border-radius:30px;max-width:440px;width:100%;padding:38px 32px 32px;text-align:center;position:relative;animation:monte .35s ease}
+@keyframes monte{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.popup .eclair{background:var(--citron);color:#000;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:30px;margin:0 auto 20px}
+.popup h2{font-size:29px;margin:0 auto 13px}
+.popup p{color:var(--gris);margin-bottom:27px}
+.popup .btn{width:100%}
+#popup-wa-fermer{position:absolute;top:14px;right:16px;background:#26262c;color:#fff;border:0;width:38px;height:38px;border-radius:50%;font-size:21px;cursor:pointer}
+#popup-wa-plus-tard{display:block;margin:17px auto 0;background:none;border:0;color:var(--gris);font:inherit;font-weight:700;cursor:pointer}
+@media(max-width:900px){.menu{display:none}.hero{padding-top:118px}.hero-grid{grid-template-columns:1fr}.stats,.cartes{grid-template-columns:repeat(2,1fr)}.grille{grid-template-columns:repeat(2,1fr)}.expediteurs{grid-template-columns:repeat(2,1fr)}.expediteur:last-child{grid-column:span 2}.etapes{grid-template-columns:1fr}.pied{grid-template-columns:1fr 1fr}.cta-rangee .btn{width:100%}section{padding:62px 0}}
+@media(max-width:520px){.stats,.cartes{grid-template-columns:1fr 1fr}.stat,.carte{padding:21px}.grille{gap:10px}.dest{padding:17px}.pied{grid-template-columns:1fr}.btn.petit{padding:9px 15px;font-size:13px}.logo{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
-  <noscript><style>.avantages, .drapeaux, .scene, .pied { opacity: 1 !important; }</style></noscript>
 </head>
 <body>
-  <div class="bandeau-top"></div>
-  <div class="decor" aria-hidden="true">
-    <div class="forme forme-f1"></div>
-    <div class="forme forme-f2"></div>
-    <div class="forme forme-f3"></div>
-  </div>
-  <div class="page">
-    <header class="entete">
-      <a href="/en.html" class="entete-logo" aria-label="Mboapay — Home"><img src="/logo-mboapay-920.png" width="920" height="195" alt="Mboapay" fetchpriority="high"></a>
-      <p class="langue"><a href="index.html" lang="fr" aria-label="Voir cette page en français">Français</a></p>
-    </header>
-
-  <main>
-
-    <span class="badge">33 active destinations, Mali coming soon</span>
-    <h1>Send money from Cameroon, Chad, Gabon, Congo-Brazzaville and the Central African Republic to 33 destinations.</h1>
-    <p class="promesse"><span class="souligne">Received in a few minutes.</span></p>
-    <p class="sous-titre">You pay in F CFA. Your recipient receives:</p>
-    <ul class="destinations">
-      <li><strong>Mobile Money, in local currency</strong>: Côte d’Ivoire, Senegal, Burkina Faso, Benin, Togo, Niger</li>
-      <li><strong>Bank account, in local currency</strong>: Nigeria, United States, Canada, Morocco, European Union</li>
-      <li><strong>In local currency, reception confirmed on WhatsApp</strong>: Ghana, Algeria, Egypt, Ethiopia, Kenya, Rwanda, Tanzania, Uganda, South Africa, United Kingdom, Saudi Arabia, Turkey, India, Bangladesh, Thailand, Malaysia, Indonesia, Philippines, Mexico, Brazil, Chile, Uruguay</li>
-    </ul>
-    <p class="delai">Transfer times confirmed on WhatsApp.</p>
-
-
-    <p class="indice">Click here to join the group</p>
-    <a class="btn-groupe" href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4V5a2 2 0 0 1 2-2Z" fill="currentColor"/></svg>Join the WhatsApp group →</a>
-    <p class="ligne-taux">The daily rate is published in the WhatsApp group.</p>
-    <ul class="confiance">
-      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21.4 11.6 12.4 2.6A2 2 0 0 0 11 2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 .6 1.4l9 9a2 2 0 0 0 2.8 0l7-7a2 2 0 0 0 0-2.8ZM6.5 8A1.5 1.5 0 1 1 8 6.5 1.5 1.5 0 0 1 6.5 8Z" fill="currentColor"/></svg>Know the rate before you pay</li>
-      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4Z" fill="currentColor"/></svg>Proof of receipt</li>
-      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z" fill="currentColor"/></svg>No forms</li>
-    </ul>
-
-<div class="scene">
-  <h2>Your money arrives within minutes</h2>
-  <svg viewBox="85 85 395 215" role="img" aria-label="Money exchange: F CFA to local currency, received via Mobile Money or in the bank account, in 33 active destinations, Mali coming soon">
-    <rect x="0" y="272" width="480" height="28" style="fill:var(--or-pale)"/>
-    <line x1="0" y1="272" x2="480" y2="272" style="stroke:var(--or-pale)" stroke-width="2"/>
-<g transform="translate(303,96.7) scale(0.31)">
-      <path d="M 220.0 0.0 L 225.0 1.0 L 231.0 10.0 L 236.0 24.0 L 233.0 30.0 L 234.0 36.0 L 254.0 40.0 L 259.0 46.0 L 283.0 55.0 L 284.0 48.0 L 288.0 40.0 L 293.0 36.0 L 298.0 35.0 L 308.0 36.0 L 344.0 50.0 L 351.0 50.0 L 366.0 46.0 L 394.0 51.0 L 399.0 57.0 L 404.0 70.0 L 403.0 81.0 L 399.0 87.0 L 400.0 91.0 L 412.0 110.0 L 427.0 128.0 L 430.0 142.0 L 443.0 160.0 L 447.0 170.0 L 463.0 182.0 L 473.0 200.0 L 476.0 203.0 L 485.0 203.0 L 495.0 201.0 L 513.0 193.0 L 528.0 192.0 L 532.0 197.0 L 534.0 205.0 L 530.0 225.0 L 512.0 263.0 L 475.0 298.0 L 455.0 321.0 L 447.0 335.0 L 445.0 341.0 L 445.0 369.0 L 453.0 400.0 L 454.0 417.0 L 452.0 425.0 L 421.0 452.0 L 406.0 459.0 L 405.0 486.0 L 401.0 497.0 L 391.0 505.0 L 378.0 527.0 L 363.0 546.0 L 348.0 561.0 L 333.0 568.0 L 295.0 572.0 L 286.0 572.0 L 274.0 568.0 L 267.0 560.0 L 266.0 545.0 L 262.0 534.0 L 259.0 529.0 L 247.0 519.0 L 244.0 513.0 L 238.0 487.0 L 238.0 480.0 L 240.0 476.0 L 235.0 471.0 L 222.0 449.0 L 218.0 435.0 L 218.0 412.0 L 222.0 401.0 L 224.0 387.0 L 228.0 379.0 L 224.0 354.0 L 216.0 337.0 L 200.0 320.0 L 193.0 308.0 L 193.0 292.0 L 198.0 279.0 L 198.0 268.0 L 178.0 266.0 L 153.0 251.0 L 144.0 252.0 L 128.0 260.0 L 110.0 264.0 L 72.0 265.0 L 57.0 263.0 L 51.0 260.0 L 23.0 233.0 L 17.0 218.0 L 7.0 207.0 L 3.0 192.0 L 0.0 188.0 L 0.0 172.0 L 5.0 123.0 L 6.0 116.0 L 10.0 108.0 L 34.0 84.0 L 39.0 76.0 L 56.0 64.0 L 89.0 29.0 L 100.0 23.0 L 108.0 12.0 L 114.0 11.0 L 130.0 17.0 L 138.0 17.0 L 150.0 10.0 L 160.0 7.0 L 203.0 6.0 L 219.0 1.0 Z" style="fill:var(--or-pale);stroke:var(--navy)" stroke-width="6.5" stroke-linejoin="round"/>
-      <path d="M 509.0 386.0 L 514.0 387.0 L 519.0 392.0 L 522.0 400.0 L 522.0 427.0 L 518.0 444.0 L 513.0 458.0 L 492.0 498.0 L 486.0 505.0 L 480.0 508.0 L 471.0 508.0 L 464.0 505.0 L 459.0 500.0 L 453.0 481.0 L 455.0 464.0 L 463.0 450.0 L 464.0 431.0 L 469.0 423.0 L 488.0 416.0 L 496.0 407.0 L 508.0 387.0 Z" style="fill:var(--or-pale);stroke:var(--navy)" stroke-width="6.5" stroke-linejoin="round"/>
-    </g>
-    <circle class="anneau" cx="360" cy="176" r="4.5" fill="none" style="stroke:var(--or)" stroke-width="2"/>
-    <circle cx="360" cy="176" r="4" style="fill:var(--or);stroke:var(--blanc)" stroke-width="1.5"/>
-    <image class="drapeau-carte" href="drapeaux/sn.svg" x="314" y="131" width="19" height="14" style="animation-delay: 0s"/>
-    <image class="drapeau-carte" href="drapeaux/ml.svg" x="330" y="121" width="19" height="14" style="animation-delay: 0.75s"/>
-    <image class="drapeau-carte" href="drapeaux/ne.svg" x="358" y="135" width="19" height="14" style="animation-delay: 1.5s"/>
-    <image class="drapeau-carte" href="drapeaux/ci.svg" x="342" y="149" width="19" height="14" style="animation-delay: 2.25s"/>
-    <image class="drapeau-carte" href="drapeaux/bf.svg" x="352" y="165" width="19" height="14" style="animation-delay: 3s"/>
-    <image class="drapeau-carte" href="drapeaux/tg.svg" x="360" y="175" width="19" height="14" style="animation-delay: 3.75s"/>
-    <image class="drapeau-carte" href="drapeaux/bj.svg" x="370" y="183" width="19" height="14" style="animation-delay: 4.5s"/>
-    <image class="drapeau-carte" href="drapeaux/ng.svg" x="386" y="169" width="19" height="14" style="animation-delay: 5.25s"/>
-      <g class="fleche-echange" style="stroke:var(--navy)" stroke-width="3" stroke-linecap="round" fill="none">
-        <line x1="216" y1="110" x2="264" y2="110"/>
-        <polyline points="256,104 266,110 256,116"/>
-        <line x1="264" y1="126" x2="216" y2="126"/>
-        <polyline points="224,120 214,126 224,132"/>
-      </g>
-      <g class="perso-f">
-      <g transform="translate(130,272)">
-        <ellipse cx="0" cy="0" rx="16" ry="3" fill="rgba(7,19,79,.15)"/>
-        <rect x="-9" y="-24" width="7" height="24" rx="3" style="fill:var(--navy)"/>
-        <rect x="2" y="-24" width="7" height="24" rx="3" style="fill:var(--texte)"/>
-        <rect x="-11" y="-52" width="22" height="29" rx="7" style="fill:var(--or)"/>
-        <line x1="-8" y1="-46" x2="-24" y2="-34" style="stroke:var(--or)" stroke-width="5" stroke-linecap="round"/>
-        <line x1="8" y1="-46" x2="34" y2="-38" style="stroke:var(--or)" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="0" cy="-61" r="8" style="fill:var(--peau)"/>
-        <path d="M -8 -61 A 8 8 0 0 1 8 -61 Z" style="fill:var(--navy)"/>
-        <rect x="6" y="-63" width="9" height="3.5" rx="1.75" style="fill:var(--navy)"/>
-        <circle cx="4" cy="-60" r="1" style="fill:var(--texte)"/>
-      </g>
-      </g>
-      <g class="perso-n">
-      <g transform="translate(350,272) scale(-1,1)">
-        <ellipse cx="0" cy="0" rx="16" ry="3" fill="rgba(7,19,79,.15)"/>
-        <rect x="-9" y="-24" width="7" height="24" rx="3" style="fill:var(--navy)"/>
-        <rect x="2" y="-24" width="7" height="24" rx="3" style="fill:var(--texte)"/>
-        <rect x="-11" y="-52" width="22" height="29" rx="7" style="fill:var(--or)"/>
-        <line x1="-8" y1="-46" x2="-24" y2="-34" style="stroke:var(--or)" stroke-width="5" stroke-linecap="round"/>
-        <line x1="8" y1="-46" x2="34" y2="-38" style="stroke:var(--or)" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="0" cy="-61" r="8" style="fill:var(--peau)"/>
-        <path d="M -8 -61 A 8 8 0 0 1 8 -61 Z" style="fill:var(--navy)"/>
-        <rect x="6" y="-63" width="9" height="3.5" rx="1.75" style="fill:var(--navy)"/>
-        <circle cx="4" cy="-60" r="1" style="fill:var(--texte)"/>
-      </g>
-      </g>
-      <g transform="translate(220,138)">
-        <ellipse cx="20" cy="66" rx="18" ry="3" fill="rgba(7,19,79,.12)"/>
-        <rect x="0" y="0" width="40" height="64" rx="9" style="fill:var(--navy);stroke:var(--or)" stroke-width="2"/>
-        <rect x="4.5" y="7" width="31" height="44" rx="3" style="fill:var(--blanc)"/>
-        <text x="20" y="37" text-anchor="middle" font-size="22" font-weight="800" style="fill:var(--navy)">✓</text>
-        <rect x="14" y="55" width="12" height="2.5" rx="1.25" style="fill:var(--or)"/>
-      </g>
-      <g class="billet-f"><g class="billet-flip-f"><rect x="0" y="0" width="42" height="22" rx="3" style="fill:var(--blanc);stroke:var(--navy)" stroke-width="2"/><text x="21" y="15" text-anchor="middle" font-size="9" font-weight="800" style="fill:var(--navy)">F CFA</text></g></g>
-      <g class="billet-n"><g class="billet-flip-n"><rect x="0" y="0" width="42" height="22" rx="3" style="fill:var(--or);stroke:var(--navy)" stroke-width="2"/><text x="21" y="15" text-anchor="middle" font-size="13" font-weight="800" style="fill:var(--navy)">₦</text></g></g>
-  </svg>
-  <p class="scene-legende">F CFA → local currency in 33 active destinations, Mali coming soon.</p>
+<header><div class="wrap nav">
+<a class="logo" href="en.html"><span class="eclair">⚡</span>Mboa<b>pay</b></a>
+<nav class="menu"><a href="#destinations">Destinations</a><a href="#comment">How it works</a><a href="#faq">FAQ</a><a href="index.html">Français</a></nav>
+<a class="btn petit" href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY">Join the WhatsApp group →</a>
+</div></header>
+<main>
+<div class="hero"><div class="wrap hero-grid">
+<div>
+<div class="surtitre">Money transfer · F CFA</div>
+<h1>Your money crosses borders <span class="citron">at lightning speed.</span></h1>
+<p class="lead">Send money from Cameroon, Chad, Gabon, Congo-Brazzaville and the Central African Republic to 33 destinations. You pay in F CFA, your recipient receives in local currency, via Mobile Money or bank account.</p>
+<div class="cta-rangee"><a class="btn" href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY">Join the WhatsApp group →</a><a class="btn secondaire" href="#destinations">See the destinations</a></div>
+<div class="confiance"><span>Know the rate before you pay</span><span>Proof of receipt</span><span>No forms</span></div>
 </div>
-
-<div class="drapeaux">
-  <p class="drapeaux-titre">We send to these destinations</p>
-  <p class="drapeaux-intro">Are you in Cameroon, the Central African Republic, Gabon, Congo-Brazzaville or Chad? Send your money to our Cameroon number and we will send it for you to 33 active destinations, Mali coming soon: Nigeria, Côte d'Ivoire, Senegal, Burkina Faso, Benin, Togo, Niger, the United States, Canada, Morocco the European Union, and also: Ghana, Algeria, Egypt, Ethiopia, Kenya, Rwanda, Tanzania, Uganda, South Africa, United Kingdom, Saudi Arabia, Turkey, India, Bangladesh, Thailand, Malaysia, Indonesia, Philippines, Mexico, Brazil, Chile, Uruguay.</p>
-  <details class="drapeaux-groupe-bloc" open>
-    <summary class="drapeaux-groupe"><span>West Africa</span><span class="drapeaux-compte">8 active, Mali coming soon</span></summary>
-    <div class="drapeaux-liste">
-    <a class="drapeau" href="/nigeria-en.html"><img class="drapeau-icone" src="drapeaux/ng.svg" alt="Flag of Nigeria" width="34" height="25" loading="lazy" decoding="async"><span class="drapeau-nom">Nigeria</span><span class="drapeau-monnaie">Naira (₦) · bank account</span><span class="drapeau-options"><span class="drapeau-option">Bank transfer</span></span></a>
-    <a class="drapeau" href="/cote-divoire-en.html"><img class="drapeau-icone" src="drapeaux/ci.svg" alt="Flag of Côte d'Ivoire" width="34" height="25" loading="lazy" decoding="async"><span class="drapeau-nom">Côte d'Ivoire</span><span class="drapeau-monnaie">CFA franc (F CFA) · Mobile Money</span><span class="drapeau-options"><span class="drapeau-option">Wave</span><span class="drapeau-option">MTN MoMo</span><span class="drapeau-option">Moov Money</span></span></a>
-    <a class="drapeau" href="/senegal-en.html"><img class="drapeau-icone" src="drapeaux/sn.svg" alt="Flag of Senegal" width="34" height="25" loading="lazy" decoding="async"><span class="drapeau-nom">Sénégal</span><span class="drapeau-monnaie">CFA franc (F CFA) · Mobile Money</span><span class="drapeau-options"><span class="drapeau-option">Wave</span><span class="drapeau-option">Orange Money</span></span></a>
-    <a class="drapeau" href="/burkina-faso-en.html"><img class="drapeau-icone" src="drapeaux/bf.svg" alt="Flag of Burkina Faso" width="34" height="25" loading="lazy" decoding="async"><span class="drapeau-nom">Burkina Faso</span><span class="drapeau-monnaie">CFA franc (F CFA) · Mobile Money</span><span class="drapeau-options"><span class="drapeau-option">Moov Money</span></span></a>
-    <a class="drapeau" href="/benin-en.html"><img class="drapeau-icone" src="drapeaux/bj.svg" alt="Flag of Benin" width="34" height="25" loading="lazy" decoding="async"><span class="drapeau-nom">Bénin</span><span class="drapeau-monnaie">CFA franc (F CFA) · Mobile Money</span><span class="drapeau-options"><span class="drapeau-option">Moov Money</span></span></a>
-    <a class="drapeau" href="/togo-en.html"><img class="drapeau-icone" src="drapeaux/tg.svg" alt="Flag of Togo" width="34" height="25" loading="lazy" decoding="async"><span class="drapeau-nom">Togo</span><span class="drapeau-monnaie">CFA franc (F CFA) · Mobile Money</span><span class="drapeau-options"><span class="drapeau-option">Mixx by Yas</span><span class="drapeau-option">Moov Money</span></span></a>
-    <a class="drapeau" href="/niger-en.html"><img class="drapeau-icone" src="drapeaux/ne.svg" alt="Flag of Niger" width="34" height="25" loading="lazy" decoding="async"><span class="drapeau-nom">Niger</span><span class="drapeau-monnaie">CFA franc (F CFA) · Mobile Money</span><span class="drapeau-options"><span class="drapeau-option">Airtel Money</span><span class="drapeau-option">Zamanicash</span><span class="drapeau-option">Moov Money</span></span></a>
-    <a class="drapeau" href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY"><img class="drapeau-icone" src="drapeaux/gh.svg" alt="Flag of Ghana" width="34" height="25" loading="lazy" decoding="async"><span class="drapeau-nom">Ghana</span><span class="drapeau-monnaie">Cedi (GHS)</span><span class="drapeau-options"><span class="drapeau-option">Reception confirmed on WhatsApp</span></span></a>
-    <span class="drapeau"><img class="drapeau-icone" src="drapeaux/ml.svg" alt="Flag of Mali" width="34" height="25" loading="lazy" decoding="async"><span class="drapeau-nom">Mali</span><span class="drapeau-monnaie">Coming soon</span></span>
-    </div>
-  </details>
-  <details class="drapeaux-groupe-bloc" open>
-    <summary class="drapeaux-groupe"><span>North Africa</span><span class="drapeaux-compte">3 countries</span></summary>
-    <div class="drapeaux-liste">
-    <a class="drapeau" href="/maroc-en.html"><img class="drapeau-icone" src="drapeaux/ma.svg" alt="Flag of Morocco" width="34" height="25" loading="lazy" decoding="async"><span class="drapeau-nom">Morocco</span><span class="drapeau-monnaie">Dirham (MAD) · bank account</span><span class="drapeau-options"><span class="drapeau-option">Bank transfer · timing confirmed on WhatsApp</span></span></a>
-    <a class="drapeau" href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY"><img class="drapeau-icone" src="drapeaux/dz.svg" alt="Flag of Algeria" width="34" height="25" loading="lazy" decoding="async"><span class="drapeau-nom">Algeria</span><span class="drapeau-monnaie">Algerian dinar (DZD)</span><span class="drapeau-options"><span class="drapeau-option">Reception confirmed on WhatsApp</span></span></a>
-    <a class="drapeau" href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY"><img class="drapeau-icone" src="drapeaux/eg.svg" alt="Flag of Egypt" width="34" height="25" loading="lazy" decoding="async"><span class="drapeau-nom">Egypt</span><span class="drapeau-monnaie">Egyptian pound (EGP)</span><span class="drapeau-options"><span class="drapeau-option">Reception confirmed on WhatsApp</span></span></a>
-    </div>
-  </details>
-  <details class="drapeaux-groupe-bloc" open>
-    <summary class="drapeaux-groupe"><span>North America</span><span class="drapeaux-compte">2 countries</span></summary>
-    <div class="drapeaux-liste">
-    <a class="drapeau" href="/etats-unis-en.html"><img class="drapeau-icone" src="drapeaux/us.svg" alt="Flag of the United States" width="34" height="25" loading="lazy" decoding="async"><span class="drapeau-nom">United States</span><span class="drapeau-monnaie">US dollars ($) · bank account</span><span class="drapeau-options"><span class="drapeau-option">RTP · instant</span><span class="drapeau-option">Push to Card · within minutes</span><span class="drapeau-option">Domestic Wire · 4 business hours</span><span class="drapeau-option">ACH · 1-3 business days</span></span></a>
-    <a class="drapeau" href="/canada-en.html"><img class="drapeau-icone" src="drapeaux/ca.svg" alt="Flag of Canada" width="34" height="25" loading="lazy" decoding="async"><span class="drapeau-nom">Canada</span><span class="drapeau-monnaie">Canadian dollars ($) · bank account</span><span class="drapeau-options"><span class="drapeau-option">Interac e-Transfer® · within minutes</span><span class="drapeau-option">EFT · 12-48 business hours</span></span></a>
-    </div>
-  </details>
-  <details class="drapeaux-groupe-bloc" open>
-    <summary class="drapeaux-groupe"><span>Europe</span><span class="drapeaux-compte">2 destinations</span></summary>
-    <div class="drapeaux-liste">
-    <a class="drapeau" href="/union-europeenne-en.html"><img class="drapeau-icone" src="drapeaux/eu.svg" alt="Flag of the European Union" width="34" height="25" loading="lazy" decoding="async"><span class="drapeau-nom">European Union</span><span class="drapeau-monnaie">Euros (€) · bank account</span><span class="drapeau-options"><span class="drapeau-option">SEPA · within minutes</span></span></a>
-    <a class="drapeau" href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY"><img class="drapeau-icone" src="drapeaux/gb.svg" alt="Flag of United Kingdom" width="34" height="25" loading="lazy" decoding="async"><span class="drapeau-nom">United Kingdom</span><span class="drapeau-monnaie">Pound sterling (GBP)</span><span class="drapeau-options"><span class="drapeau-option">Reception confirmed on WhatsApp</span></span></a>
-    </div>
-  </details>
-  <details class="drapeaux-groupe-bloc" open>
-    <summary class="drapeaux-groupe"><span>East Africa</span><span class="drapeaux-compte">5 countries</span></summary>
-    <div class="drapeaux-liste">
-    <a class="drapeau" href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY"><img class="drapeau-icone" src="drapeaux/et.svg" alt="Flag of Ethiopia" width="34" height="25" loading="lazy" decoding="async"><span class="drapeau-nom">Ethiopia</span><span class="drapeau-monnaie">Birr (ETB)</span><span class="drapeau-options"><span class="drapeau-option">Reception confirmed on WhatsApp</span></span></a>
-    <a class="drapeau" href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY"><img class="drapeau-icone" src="drapeaux/ke.svg" alt="Flag of Kenya" width="34" height="25" loading="lazy" decoding="async"><span class="drapeau-nom">Kenya</span><span class="drapeau-monnaie">Kenyan shilling (KES)</span><span class="drapeau-options"><span class="drapeau-option">Reception confirmed on WhatsApp</span></span></a>
-    <a class="drapeau" href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY"><img class="drapeau-icone" src="drapeaux/rw.svg" alt="Flag of Rwanda" width="34" height="25" loading="lazy" decoding="async"><span class="drapeau-nom">Rwanda</span><span class="drapeau-monnaie">Rwandan franc (RWF)</span><span class="drapeau-options"><span class="drapeau-option">Reception confirmed on WhatsApp</span></span></a>
-    <a class="drapeau" href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY"><img class="drapeau-icone" src="drapeaux/tz.svg" alt="Flag of Tanzania" width="34" height="25" loading="lazy" decoding="async"><span class="drapeau-nom">Tanzania</span><span class="drapeau-monnaie">Tanzanian shilling (TZS)</span><span class="drapeau-options"><span class="drapeau-option">Reception confirmed on WhatsApp</span></span></a>
-    <a class="drapeau" href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY"><img class="drapeau-icone" src="drapeaux/ug.svg" alt="Flag of Uganda" width="34" height="25" loading="lazy" decoding="async"><span class="drapeau-nom">Uganda</span><span class="drapeau-monnaie">Ugandan shilling (UGX)</span><span class="drapeau-options"><span class="drapeau-option">Reception confirmed on WhatsApp</span></span></a>
-    </div>
-  </details>
-  <details class="drapeaux-groupe-bloc" open>
-    <summary class="drapeaux-groupe"><span>Southern Africa</span><span class="drapeaux-compte">1 country</span></summary>
-    <div class="drapeaux-liste">
-    <a class="drapeau" href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY"><img class="drapeau-icone" src="drapeaux/za.svg" alt="Flag of South Africa" width="34" height="25" loading="lazy" decoding="async"><span class="drapeau-nom">South Africa</span><span class="drapeau-monnaie">Rand (ZAR)</span><span class="drapeau-options"><span class="drapeau-option">Reception confirmed on WhatsApp</span></span></a>
-    </div>
-  </details>
-  <details class="drapeaux-groupe-bloc" open>
-    <summary class="drapeaux-groupe"><span>Middle East</span><span class="drapeaux-compte">2 countries</span></summary>
-    <div class="drapeaux-liste">
-    <a class="drapeau" href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY"><img class="drapeau-icone" src="drapeaux/sa.svg" alt="Flag of Saudi Arabia" width="34" height="25" loading="lazy" decoding="async"><span class="drapeau-nom">Saudi Arabia</span><span class="drapeau-monnaie">Saudi riyal (SAR)</span><span class="drapeau-options"><span class="drapeau-option">Reception confirmed on WhatsApp</span></span></a>
-    <a class="drapeau" href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY"><img class="drapeau-icone" src="drapeaux/tr.svg" alt="Flag of Turkey" width="34" height="25" loading="lazy" decoding="async"><span class="drapeau-nom">Turkey</span><span class="drapeau-monnaie">Turkish lira (TRY)</span><span class="drapeau-options"><span class="drapeau-option">Reception confirmed on WhatsApp</span></span></a>
-    </div>
-  </details>
-  <details class="drapeaux-groupe-bloc" open>
-    <summary class="drapeaux-groupe"><span>Asia</span><span class="drapeaux-compte">6 countries</span></summary>
-    <div class="drapeaux-liste">
-    <a class="drapeau" href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY"><img class="drapeau-icone" src="drapeaux/in.svg" alt="Flag of India" width="34" height="25" loading="lazy" decoding="async"><span class="drapeau-nom">India</span><span class="drapeau-monnaie">Indian rupee (INR)</span><span class="drapeau-options"><span class="drapeau-option">Reception confirmed on WhatsApp</span></span></a>
-    <a class="drapeau" href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY"><img class="drapeau-icone" src="drapeaux/bd.svg" alt="Flag of Bangladesh" width="34" height="25" loading="lazy" decoding="async"><span class="drapeau-nom">Bangladesh</span><span class="drapeau-monnaie">Taka (BDT)</span><span class="drapeau-options"><span class="drapeau-option">Reception confirmed on WhatsApp</span></span></a>
-    <a class="drapeau" href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY"><img class="drapeau-icone" src="drapeaux/th.svg" alt="Flag of Thailand" width="34" height="25" loading="lazy" decoding="async"><span class="drapeau-nom">Thailand</span><span class="drapeau-monnaie">Baht (THB)</span><span class="drapeau-options"><span class="drapeau-option">Reception confirmed on WhatsApp</span></span></a>
-    <a class="drapeau" href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY"><img class="drapeau-icone" src="drapeaux/my.svg" alt="Flag of Malaysia" width="34" height="25" loading="lazy" decoding="async"><span class="drapeau-nom">Malaysia</span><span class="drapeau-monnaie">Ringgit (MYR)</span><span class="drapeau-options"><span class="drapeau-option">Reception confirmed on WhatsApp</span></span></a>
-    <a class="drapeau" href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY"><img class="drapeau-icone" src="drapeaux/id.svg" alt="Flag of Indonesia" width="34" height="25" loading="lazy" decoding="async"><span class="drapeau-nom">Indonesia</span><span class="drapeau-monnaie">Indonesian rupiah (IDR)</span><span class="drapeau-options"><span class="drapeau-option">Reception confirmed on WhatsApp</span></span></a>
-    <a class="drapeau" href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY"><img class="drapeau-icone" src="drapeaux/ph.svg" alt="Flag of the Philippines" width="34" height="25" loading="lazy" decoding="async"><span class="drapeau-nom">Philippines</span><span class="drapeau-monnaie">Philippine peso (PHP)</span><span class="drapeau-options"><span class="drapeau-option">Reception confirmed on WhatsApp</span></span></a>
-    </div>
-  </details>
-  <details class="drapeaux-groupe-bloc" open>
-    <summary class="drapeaux-groupe"><span>Latin America</span><span class="drapeaux-compte">4 countries</span></summary>
-    <div class="drapeaux-liste">
-    <a class="drapeau" href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY"><img class="drapeau-icone" src="drapeaux/mx.svg" alt="Flag of Mexico" width="34" height="25" loading="lazy" decoding="async"><span class="drapeau-nom">Mexico</span><span class="drapeau-monnaie">Mexican peso (MXN)</span><span class="drapeau-options"><span class="drapeau-option">Reception confirmed on WhatsApp</span></span></a>
-    <a class="drapeau" href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY"><img class="drapeau-icone" src="drapeaux/br.svg" alt="Flag of Brazil" width="34" height="25" loading="lazy" decoding="async"><span class="drapeau-nom">Brazil</span><span class="drapeau-monnaie">Brazilian real (BRL)</span><span class="drapeau-options"><span class="drapeau-option">Reception confirmed on WhatsApp</span></span></a>
-    <a class="drapeau" href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY"><img class="drapeau-icone" src="drapeaux/cl.svg" alt="Flag of Chile" width="34" height="25" loading="lazy" decoding="async"><span class="drapeau-nom">Chile</span><span class="drapeau-monnaie">Chilean peso (CLP)</span><span class="drapeau-options"><span class="drapeau-option">Reception confirmed on WhatsApp</span></span></a>
-    <a class="drapeau" href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY"><img class="drapeau-icone" src="drapeaux/uy.svg" alt="Flag of Uruguay" width="34" height="25" loading="lazy" decoding="async"><span class="drapeau-nom">Uruguay</span><span class="drapeau-monnaie">Uruguayan peso (UYU)</span><span class="drapeau-options"><span class="drapeau-option">Reception confirmed on WhatsApp</span></span></a>
-    </div>
-  </details>
+<div class="telephone"><div class="ecran">
+<div class="ecran-tete"><span class="avatar">⚡</span><div><b>Mboapay group</b><small>Today’s rate is published here</small></div></div>
+<div class="ecran-corps"><div class="bulle "><b>Today’s rate is published here</b>, in the group. Join us to see it before you pay.<small>✓✓</small></div><div class="bulle moi">I want to send to one of the 33 destinations.<small>✓✓</small></div><div class="bulle ">Perfect. Message us the amount and the country, we handle the transfer and you receive your <b>proof of receipt</b>.<small>✓✓</small></div></div>
+</div></div>
+</div></div>
+<div class="bandeau"><div class="bandeau-titre">33 active destinations · Mali coming soon</div><div class="defile"><span><i>🇳🇬</i>Nigeria</span><span><i>🇨🇮</i>Côte d’Ivoire</span><span><i>🇸🇳</i>Senegal</span><span><i>🇧🇫</i>Burkina Faso</span><span><i>🇧🇯</i>Benin</span><span><i>🇹🇬</i>Togo</span><span><i>🇳🇪</i>Niger</span><span><i>🇬🇭</i>Ghana</span><span><i>🇲🇦</i>Morocco</span><span><i>🇩🇿</i>Algeria</span><span><i>🇪🇬</i>Egypt</span><span><i>🇺🇸</i>United States</span><span><i>🇨🇦</i>Canada</span><span><i>🇪🇺</i>European Union</span><span><i>🇬🇧</i>United Kingdom</span><span><i>🇪🇹</i>Ethiopia</span><span><i>🇰🇪</i>Kenya</span><span><i>🇷🇼</i>Rwanda</span><span><i>🇹🇿</i>Tanzania</span><span><i>🇺🇬</i>Uganda</span><span><i>🇿🇦</i>South Africa</span><span><i>🇸🇦</i>Saudi Arabia</span><span><i>🇹🇷</i>Turkey</span><span><i>🇮🇳</i>India</span><span><i>🇧🇩</i>Bangladesh</span><span><i>🇹🇭</i>Thailand</span><span><i>🇲🇾</i>Malaysia</span><span><i>🇮🇩</i>Indonesia</span><span><i>🇵🇭</i>Philippines</span><span><i>🇲🇽</i>Mexico</span><span><i>🇧🇷</i>Brazil</span><span><i>🇨🇱</i>Chile</span><span><i>🇺🇾</i>Uruguay</span><span><i>🇳🇬</i>Nigeria</span><span><i>🇨🇮</i>Côte d’Ivoire</span><span><i>🇸🇳</i>Senegal</span><span><i>🇧🇫</i>Burkina Faso</span><span><i>🇧🇯</i>Benin</span><span><i>🇹🇬</i>Togo</span><span><i>🇳🇪</i>Niger</span><span><i>🇬🇭</i>Ghana</span><span><i>🇲🇦</i>Morocco</span><span><i>🇩🇿</i>Algeria</span><span><i>🇪🇬</i>Egypt</span><span><i>🇺🇸</i>United States</span><span><i>🇨🇦</i>Canada</span><span><i>🇪🇺</i>European Union</span><span><i>🇬🇧</i>United Kingdom</span><span><i>🇪🇹</i>Ethiopia</span><span><i>🇰🇪</i>Kenya</span><span><i>🇷🇼</i>Rwanda</span><span><i>🇹🇿</i>Tanzania</span><span><i>🇺🇬</i>Uganda</span><span><i>🇿🇦</i>South Africa</span><span><i>🇸🇦</i>Saudi Arabia</span><span><i>🇹🇷</i>Turkey</span><span><i>🇮🇳</i>India</span><span><i>🇧🇩</i>Bangladesh</span><span><i>🇹🇭</i>Thailand</span><span><i>🇲🇾</i>Malaysia</span><span><i>🇮🇩</i>Indonesia</span><span><i>🇵🇭</i>Philippines</span><span><i>🇲🇽</i>Mexico</span><span><i>🇧🇷</i>Brazil</span><span><i>🇨🇱</i>Chile</span><span><i>🇺🇾</i>Uruguay</span></div></div>
+<section><div class="wrap"><div class="stats">
+<div class="stat"><div class="chiffre">5</div><p>sending countries in F CFA</p></div><div class="stat"><div class="chiffre">33</div><p>active destinations</p></div><div class="stat"><div class="chiffre">F CFA</div><p>you pay in CFA francs</p></div><div class="stat"><div class="chiffre">WhatsApp</div><p>today’s rate in the group</p></div>
+</div></div></section>
+<section id="destinations"><div class="wrap">
+<div class="surtitre">Destinations</div><h2>From 5 countries. To <span class="citron">33 destinations.</span></h2><p class="sous">Are you in Cameroon, Chad, Gabon, Congo-Brazzaville or the Central African Republic? Join the WhatsApp group, then send your money to our Cameroon number: we send it for you, to every destination below, all treated equally.</p>
+<div class="surtitre">You send from</div>
+<div class="expediteurs"><div class="expediteur"><span class="drapeau">🇨🇲</span>Cameroon</div><div class="expediteur"><span class="drapeau">🇹🇩</span>Chad</div><div class="expediteur"><span class="drapeau">🇬🇦</span>Gabon</div><div class="expediteur"><span class="drapeau">🇨🇬</span>Congo-Brazzaville</div><div class="expediteur"><span class="drapeau">🇨🇫</span>Central African Republic</div></div>
+<div class="region"><h3>West Africa</h3><span>8</span></div><div class="grille"><a class="dest" href="nigeria-en.html"><span class="drapeau">🇳🇬</span><b>Nigeria</b><div class="devise">Naira (₦) · bank account</div><div class="moyen">Bank transfer</div><span class="fleche">See the page →</span></a><a class="dest" href="cote-divoire-en.html"><span class="drapeau">🇨🇮</span><b>Côte d’Ivoire</b><div class="devise">CFA franc (F CFA) · Mobile Money</div><div class="moyen">Wave · MTN MoMo · Moov Money</div><span class="fleche">See the page →</span></a><a class="dest" href="senegal-en.html"><span class="drapeau">🇸🇳</span><b>Senegal</b><div class="devise">CFA franc (F CFA) · Mobile Money</div><div class="moyen">Wave · Orange Money</div><span class="fleche">See the page →</span></a><a class="dest" href="burkina-faso-en.html"><span class="drapeau">🇧🇫</span><b>Burkina Faso</b><div class="devise">CFA franc (F CFA) · Mobile Money</div><div class="moyen">Moov Money</div><span class="fleche">See the page →</span></a><a class="dest" href="benin-en.html"><span class="drapeau">🇧🇯</span><b>Benin</b><div class="devise">CFA franc (F CFA) · Mobile Money</div><div class="moyen">Moov Money</div><span class="fleche">See the page →</span></a><a class="dest" href="togo-en.html"><span class="drapeau">🇹🇬</span><b>Togo</b><div class="devise">CFA franc (F CFA) · Mobile Money</div><div class="moyen">Mixx by Yas · Moov Money</div><span class="fleche">See the page →</span></a><a class="dest" href="niger-en.html"><span class="drapeau">🇳🇪</span><b>Niger</b><div class="devise">CFA franc (F CFA) · Mobile Money</div><div class="moyen">Airtel Money · Zamanicash · Moov Money</div><span class="fleche">See the page →</span></a><div class="dest"><span class="drapeau">🇬🇭</span><b>Ghana</b><div class="devise">Cedi (GHS)</div><div class="moyen">Reception confirmed on WhatsApp</div></div><div class="dest bientot"><span class="drapeau">🇲🇱</span><b>Mali</b><div class="moyen">Coming soon</div></div></div><div class="region"><h3>North Africa</h3><span>3</span></div><div class="grille"><a class="dest" href="maroc-en.html"><span class="drapeau">🇲🇦</span><b>Morocco</b><div class="devise">Dirham (MAD) · bank account</div><div class="moyen">Bank transfer · timing confirmed on WhatsApp</div><span class="fleche">See the page →</span></a><div class="dest"><span class="drapeau">🇩🇿</span><b>Algeria</b><div class="devise">Algerian dinar (DZD)</div><div class="moyen">Reception confirmed on WhatsApp</div></div><div class="dest"><span class="drapeau">🇪🇬</span><b>Egypt</b><div class="devise">Egyptian pound (EGP)</div><div class="moyen">Reception confirmed on WhatsApp</div></div></div><div class="region"><h3>North America</h3><span>2</span></div><div class="grille"><a class="dest" href="etats-unis-en.html"><span class="drapeau">🇺🇸</span><b>United States</b><div class="devise">US dollars ($) · bank account</div><div class="moyen">Instant RTP · Push to Card · Domestic Wire 4 business hours · ACH 1-3 business days</div><span class="fleche">See the page →</span></a><a class="dest" href="canada-en.html"><span class="drapeau">🇨🇦</span><b>Canada</b><div class="devise">Canadian dollars ($) · bank account</div><div class="moyen">Interac e-Transfer® · EFT 12-48 business hours</div><span class="fleche">See the page →</span></a></div><div class="region"><h3>Europe</h3><span>2</span></div><div class="grille"><a class="dest" href="union-europeenne-en.html"><span class="drapeau">🇪🇺</span><b>European Union</b><div class="devise">Euros (€) · bank account</div><div class="moyen">SEPA</div><span class="fleche">See the page →</span></a><div class="dest"><span class="drapeau">🇬🇧</span><b>United Kingdom</b><div class="devise">Pound sterling (GBP)</div><div class="moyen">Reception confirmed on WhatsApp</div></div></div><div class="region"><h3>East Africa</h3><span>5</span></div><div class="grille"><div class="dest"><span class="drapeau">🇪🇹</span><b>Ethiopia</b><div class="devise">Birr (ETB)</div><div class="moyen">Reception confirmed on WhatsApp</div></div><div class="dest"><span class="drapeau">🇰🇪</span><b>Kenya</b><div class="devise">Kenyan shilling (KES)</div><div class="moyen">Reception confirmed on WhatsApp</div></div><div class="dest"><span class="drapeau">🇷🇼</span><b>Rwanda</b><div class="devise">Rwandan franc (RWF)</div><div class="moyen">Reception confirmed on WhatsApp</div></div><div class="dest"><span class="drapeau">🇹🇿</span><b>Tanzania</b><div class="devise">Tanzanian shilling (TZS)</div><div class="moyen">Reception confirmed on WhatsApp</div></div><div class="dest"><span class="drapeau">🇺🇬</span><b>Uganda</b><div class="devise">Ugandan shilling (UGX)</div><div class="moyen">Reception confirmed on WhatsApp</div></div></div><div class="region"><h3>Southern Africa</h3><span>1</span></div><div class="grille"><div class="dest"><span class="drapeau">🇿🇦</span><b>South Africa</b><div class="devise">Rand (ZAR)</div><div class="moyen">Reception confirmed on WhatsApp</div></div></div><div class="region"><h3>Middle East</h3><span>2</span></div><div class="grille"><div class="dest"><span class="drapeau">🇸🇦</span><b>Saudi Arabia</b><div class="devise">Saudi riyal (SAR)</div><div class="moyen">Reception confirmed on WhatsApp</div></div><div class="dest"><span class="drapeau">🇹🇷</span><b>Turkey</b><div class="devise">Turkish lira (TRY)</div><div class="moyen">Reception confirmed on WhatsApp</div></div></div><div class="region"><h3>Asia</h3><span>6</span></div><div class="grille"><div class="dest"><span class="drapeau">🇮🇳</span><b>India</b><div class="devise">Indian rupee (INR)</div><div class="moyen">Reception confirmed on WhatsApp</div></div><div class="dest"><span class="drapeau">🇧🇩</span><b>Bangladesh</b><div class="devise">Taka (BDT)</div><div class="moyen">Reception confirmed on WhatsApp</div></div><div class="dest"><span class="drapeau">🇹🇭</span><b>Thailand</b><div class="devise">Baht (THB)</div><div class="moyen">Reception confirmed on WhatsApp</div></div><div class="dest"><span class="drapeau">🇲🇾</span><b>Malaysia</b><div class="devise">Ringgit (MYR)</div><div class="moyen">Reception confirmed on WhatsApp</div></div><div class="dest"><span class="drapeau">🇮🇩</span><b>Indonesia</b><div class="devise">Indonesian rupiah (IDR)</div><div class="moyen">Reception confirmed on WhatsApp</div></div><div class="dest"><span class="drapeau">🇵🇭</span><b>Philippines</b><div class="devise">Philippine peso (PHP)</div><div class="moyen">Reception confirmed on WhatsApp</div></div></div><div class="region"><h3>Latin America</h3><span>4</span></div><div class="grille"><div class="dest"><span class="drapeau">🇲🇽</span><b>Mexico</b><div class="devise">Mexican peso (MXN)</div><div class="moyen">Reception confirmed on WhatsApp</div></div><div class="dest"><span class="drapeau">🇧🇷</span><b>Brazil</b><div class="devise">Brazilian real (BRL)</div><div class="moyen">Reception confirmed on WhatsApp</div></div><div class="dest"><span class="drapeau">🇨🇱</span><b>Chile</b><div class="devise">Chilean peso (CLP)</div><div class="moyen">Reception confirmed on WhatsApp</div></div><div class="dest"><span class="drapeau">🇺🇾</span><b>Uruguay</b><div class="devise">Uruguayan peso (UYU)</div><div class="moyen">Reception confirmed on WhatsApp</div></div></div>
+</div></section>
+<section id="comment"><div class="wrap">
+<div class="surtitre">How it works</div><h2>Live in <span class="citron">3 simple steps.</span></h2><p class="sous"></p>
+<div class="etapes"><div class="etape"><div class="num">01</div><h3>Join the WhatsApp group</h3><p>Today’s rate is published there. Message us how much you are sending, and to which country.</p></div><div class="etape"><div class="num">02</div><h3>You pay in F CFA</h3><p>With Orange Money or MTN, or in USDT, to our Cameroon number. Know the rate before you pay.</p></div><div class="etape"><div class="num">03</div><h3>Your recipient receives</h3><p>Within minutes depending on the destination and delivery method, bank transfer timing confirmed on WhatsApp. Proof of receipt on every transfer.</p></div></div>
+<div class="cta-rangee" style="margin-top:34px"><a class="btn" href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY">Join the WhatsApp group →</a></div>
+</div></section>
+<section><div class="wrap">
+<div class="surtitre">Trust</div><h2>Your money, <span class="citron">our priority.</span></h2><p class="sous"></p>
+<div class="cartes"><div class="carte"><div class="icone">⚡</div><h3>33 destinations, equally</h3><p>Mobile Money or bank account, in local currency. No destination put first.</p></div><div class="carte"><div class="icone">👁</div><h3>Know the rate before you pay</h3><p>The amount quoted is the amount your recipient receives. No hidden fees.</p></div><div class="carte"><div class="icone">🧾</div><h3>Proof of receipt</h3><p>You receive proof on every transfer, right on WhatsApp.</p></div><div class="carte"><div class="icone">💬</div><h3>One single contact</h3><p>The same WhatsApp contact, from start to finish.</p></div></div>
+</div></section>
+<section id="faq"><div class="wrap">
+<div class="surtitre">FAQ</div><h2>Questions? <span class="citron">Answered.</span></h2><p class="sous"></p>
+<details open><summary>What are the fees?</summary><p>The rate already includes our fees: the amount quoted is the amount your recipient receives. No hidden fees. Ask for today&#x27;s rate on WhatsApp.</p></details><details><summary>What is the minimum and maximum amount?</summary><p>You can deposit from 1,000 F CFA. The maximum deposit is 50,000,000 F CFA.</p></details><details><summary>How long does it take to receive?</summary><p>After your deposit is validated, we send the transfer. Message us on WhatsApp with your amount to know the exact time it will take.</p></details><details><summary>How do I receive the proof?</summary><p>You receive proof on every transfer, on WhatsApp.</p></details><details><summary>Which countries can I send to?</summary><p>To 33 destinations, in local currency: Côte d&#x27;Ivoire, Senegal, Burkina Faso, Benin, Togo and Niger via Mobile Money; Nigeria, the United States, Canada, Morocco and the European Union to a bank account. Mali is coming soon. Send us the recipient&#x27;s details on WhatsApp and we send it directly.</p></details><details><summary>How does the money arrive in the United States?</summary><p>In US dollars, by transfer to the bank account. Four options: RTP, an instant transfer between US banks (US banks only), instant delivery; Push to Card, we send to the account using the debit card linked to it, delivery within minutes; Domestic Wire, a classic bank wire between US banks (US banks only), delivery time: 4 business hours; ACH, a standard bank transfer between US banks (US banks only), delivery time: 1-3 business days.</p></details><details><summary>How does the money arrive in the European Union?</summary><p>In euros, by SEPA transfer to the bank account, delivery within minutes.</p></details><details><summary>How does the money arrive in Canada?</summary><p>In Canadian dollars, by transfer to the bank account. Two options: Interac e-Transfer®, delivery within minutes; EFT Transfer, delivery time: 12-48 business hours.</p></details><details><summary>How do I pay?</summary><p>In F CFA with Orange Money or MTN Mobile Money, or in USDT. You pay to our Cameroon number. To pay from Cameroon: Orange Money `#150*14*961527*689444648*{montant}#`, MTN `*126*14*679044907*{montant}#`, recipient « Mouhammadou elwags ». {montant} is the amount in F CFA.</p></details><details><summary>What information should I give for the recipient?</summary><p>For Mobile Money: the recipient&#x27;s full name and Mobile Money phone number. For a bank account (Nigeria, United States, Canada, Morocco, European Union): the recipient&#x27;s full name, the name of their bank and their account number.</p></details><details><summary>What if the money doesn&#x27;t arrive?</summary><p>Message us on WhatsApp with your transfer reference: we will check and reply to you.</p></details>
+</div></section>
+<section><div class="wrap"><div class="final">
+<h2>Ready to move money <span class="citron">at lightning speed?</span></h2><p>Join the Mboapay WhatsApp group: today’s rate is published there, and that is where it all starts.</p>
+<a class="btn" href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY">Join the WhatsApp group →</a>
+</div></div></section>
+</main>
+<footer><div class="wrap">
+<div class="pied">
+<div><a class="logo" href="en.html"><span class="eclair">⚡</span>Mboa<b>pay</b></a>
+<p style="margin-top:18px">Send money from Cameroon, Chad, Gabon, Congo-Brazzaville and the Central African Republic to 33 destinations, Mali coming soon.</p>
+<p style="margin-top:14px">Easy Export Nigeria Ltd — 82 Aka Rd, Ojo, Lagos 102101, Lagos, Nigeria</p></div>
+<div><h4>Links</h4><a href="#destinations">Destinations</a><a href="#comment">How it works</a><a href="#faq">FAQ</a><a href="mentions-legales-en.html">Legal notice</a><a href="index.html">Français</a></div>
+<div><h4>You send from</h4><a href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY">Cameroon</a><a href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY">Chad</a><a href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY">Gabon</a><a href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY">Congo-Brazzaville</a><a href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY">Central African Republic</a></div>
+<div><h4>Contact</h4><a href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY">Join the WhatsApp group →</a><a href="https://wa.me/2347074092831?text=Hello%20Mboapay%2C%20I%20want%20to%20exchange%20F%20CFA.">WhatsApp : +234 707 409 2831</a></div>
 </div>
-
-<div class="avantages">
-      <h2>How it works:</h2>
-      <ol class="etapes">
-        <li>Message us on WhatsApp: tell us how much you are sending, and to which country.</li>
-        <li>You pay in F CFA with Orange Money or MTN, or in USDT.</li>
-        <li>Your recipient receives within minutes depending on the destination and delivery method, bank transfer timing confirmed on WhatsApp, via Mobile Money or in their bank account.</li>
-      </ol>
-    </div>
-
-<div class="avantages">
-      <h2>Why Mboapay:</h2>
-      <ul>
-        <li>33 destinations on equal footing: Mobile Money in Côte d’Ivoire, Senegal, Burkina Faso, Benin, Togo and Niger; bank account in Nigeria, the United States, Canada, Morocco and the European Union. Received within minutes depending on the destination, bank transfer timing confirmed on WhatsApp.</li>
-        <li>Know the rate before you pay, no surprises.</li>
-        <li>Proof of receipt on every transfer.</li>
-        <li>One WhatsApp contact, from start to finish.</li>
-      </ul>
-    </div>
-
-<div class="avantages faq">
-      <h2>Frequently asked questions</h2>
-      <details>
-        <summary>What are the fees?</summary>
-        <p>The rate already includes our fees: the amount quoted is the amount your recipient receives. No hidden fees. Ask for today's rate on WhatsApp.</p>
-      </details>
-      <details>
-        <summary>What is the minimum and maximum amount?</summary>
-        <p>You can deposit from 1,000 F CFA. The maximum deposit is 50,000,000 F CFA.</p>
-      </details>
-      <details>
-        <summary>How long does it take to receive?</summary>
-        <p>After your deposit is validated, we send the transfer. Message us on WhatsApp with your amount to know the exact time it will take.</p>
-      </details>
-      <details>
-        <summary>How do I receive the proof?</summary>
-        <p>You receive proof on every transfer, on WhatsApp.</p>
-      </details>
-      <details>
-        <summary>Which countries can I send to?</summary>
-        <p>To 33 destinations, in local currency: Côte d'Ivoire, Senegal, Burkina Faso, Benin, Togo and Niger via Mobile Money; Nigeria, the United States, Canada, Morocco and the European Union to a bank account. Mali is coming soon. Send us the recipient's details on WhatsApp and we send it directly.</p>
-      </details>
-      <details>
-        <summary>How does the money arrive in the United States?</summary>
-        <p>In US dollars, by transfer to the bank account. Four options: RTP, an instant transfer between US banks (US banks only), instant delivery; Push to Card, we send to the account using the debit card linked to it, delivery within minutes; Domestic Wire, a classic bank wire between US banks (US banks only), delivery time: 4 business hours; ACH, a standard bank transfer between US banks (US banks only), delivery time: 1-3 business days.</p>
-      </details>
-      <details>
-        <summary>How does the money arrive in the European Union?</summary>
-        <p>In euros, by SEPA transfer to the bank account, delivery within minutes.</p>
-      </details>
-      <details>
-        <summary>How does the money arrive in Canada?</summary>
-        <p>In Canadian dollars, by transfer to the bank account. Two options: Interac e-Transfer®, delivery within minutes; EFT Transfer, delivery time: 12-48 business hours.</p>
-      </details>
-      <details>
-        <summary>How do I pay?</summary>
-        <p>In F CFA with Orange Money or MTN Mobile Money, or in USDT. You pay to our Cameroon number. To pay from Cameroon: Orange Money `#150*14*961527*689444648*{montant}#`, MTN `*126*14*679044907*{montant}#`, recipient « Mouhammadou elwags ». {montant} is the amount in F CFA.</p>
-      </details>
-      <details>
-        <summary>What information should I give for the recipient?</summary>
-        <p>For Mobile Money: the recipient's full name and Mobile Money phone number. For a bank account (Nigeria, United States, Canada, Morocco, European Union): the recipient's full name, the name of their bank and their account number.</p>
-      </details>
-      <details>
-        <summary>What if the money doesn't arrive?</summary>
-        <p>Message us on WhatsApp with your transfer reference: we will check and reply to you.</p>
-      </details>
-    </div>
-
-    </main>
-
-  <footer class="pied">
-      <p class="pied-nom">Mbo<span>apay</span></p>
-      <p class="pied-slogan">Your money, our priority</p>
-      <a class="pied-whatsapp" href="https://wa.me/2347074092831?text=Hello%20Mboapay%2C%20I%20want%20to%20exchange%20F%20CFA."><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="vertical-align:-4px"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4V5a2 2 0 0 1 2-2Z" fill="currentColor"/></svg>WhatsApp: +234 707 409 2831</a>
-      <p class="pied-lien"><a href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY">Join the WhatsApp group →</a></p>
-      <p class="pied-legal">Mboapay — Easy Export Nigeria Ltd · Lagos, Kano, Douala<br>Send money from Cameroon, Chad, Gabon, Congo and the Central African Republic, 33 active countries, Mali coming soon.<br>Easy Export Nigeria Ltd — 82 Aka Rd, Ojo, Lagos 102101, Lagos, Nigeria<br><a href="mentions-legales-en.html">Legal notice</a></p>
-    </footer>
-  </div>
-  <script>
-  // Track clicks on all WhatsApp buttons/links (Meta pixel)
-  (function () {
-    // Écoute déléguée : couvre aussi les boutons placés après ce script
-    // (barre du bas, bouton flottant vert), sans double comptage de la pop-up.
-    document.addEventListener('click', function (e) {
-      var lien = e.target.closest ? e.target.closest('a[href*="wa.me"], a[href*="chat.whatsapp.com"]') : null;
-      if (!lien || lien.id === 'popup-wa-btn') return;
-      if (window.fbq) fbq('track', 'Lead');
-    });
-  })();
-  </script>
-  <script>
-  // Entrées 3D au défilement : chaque carte s'anime quand elle apparaît à l'écran.
-  (function () {
-    var cartes = document.querySelectorAll('.avantages, .drapeaux, .scene, .pied');
-    function toutAfficher() { cartes.forEach(function (c) { c.classList.add('visible'); }); }
-    if (!('IntersectionObserver' in window) || !cartes.length) { toutAfficher(); return; }
-    var observateur = new IntersectionObserver(function (entrees) {
-      entrees.forEach(function (entree) {
-        if (entree.isIntersecting) { entree.target.classList.add('visible'); observateur.unobserve(entree.target); }
-      });
-    }, { threshold: 0.01 });
-    cartes.forEach(function (c) { observateur.observe(c); });
-    setTimeout(toutAfficher, 1500);
-  })();
-  </script>
-  <script>
-  // The bottom bar hides when scrolling down, and comes back when scrolling up.
-  (function () {
-    var barre = document.querySelector('.barre-action');
-    if (!barre) return;
-    var dernierY = window.scrollY || 0;
-    window.addEventListener('scroll', function () {
-      var y = window.scrollY || 0;
-      if (y > dernierY && y > 120) { barre.classList.add('barre-masquee'); }
-      else if (y < dernierY) { barre.classList.remove('barre-masquee'); }
-      dernierY = y;
-    }, { passive: true });
-  })();
-  </script>
-  <div class="barre-action"><a href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY">Join the WhatsApp group →</a></div>
-
-  <a class="btn-whatsapp btn-wa-flottant" href="https://wa.me/2347074092831?text=Hello%20Mboapay%2C%20I%20want%20to%20exchange%20F%20CFA." target="_blank" rel="noopener" aria-label="Write on WhatsApp" title="Write on WhatsApp" style="position:fixed;right:16px;bottom:92px;z-index:9000;width:60px;height:60px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.35);text-decoration:none"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Z" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/><g transform="translate(5.4 5.4) scale(0.55)"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="#fff"/></g></svg></a>
-
-  <!-- Pop-up WhatsApp : affiché après 10 secondes, une fois, fermeture mémorisée 7 jours -->
-  <style>
-  .popup-wa-fond{position:fixed;inset:0;background:rgba(7,19,79,.55);display:none;align-items:flex-end;justify-content:center;z-index:9999;padding:16px;box-sizing:border-box}
-  .popup-wa-fond.visible{display:flex;animation:popupWaFond .3s ease}
-  .popup-wa{background:#FBF6EE;color:#07134F;border-radius:24px;max-width:420px;width:100%;padding:28px 24px 24px;position:relative;box-shadow:0 24px 60px rgba(7,19,79,.35);text-align:center;animation:popupWaMonte .35s ease;box-sizing:border-box}
-  .popup-wa-badge{display:inline-block;background:#FFC629;color:#07134F;font-weight:700;font-size:13px;border-radius:999px;padding:5px 14px;margin-bottom:14px}
-  .popup-wa h2{margin:0 0 10px;font-size:24px;line-height:1.25}
-  .popup-wa p{margin:0 0 20px;font-size:16px;line-height:1.5;color:#334}
-  .popup-wa-btn{display:block;position:relative;overflow:hidden;background:#00B894;color:#fff;font-weight:700;font-size:18px;text-decoration:none;border-radius:16px;padding:16px 20px;min-height:56px;box-sizing:border-box;animation:popupWaBouton 1.6s ease-in-out infinite;box-shadow:0 0 0 0 rgba(0,184,148,.55)}.popup-wa-btn::after{content:'';position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:popupWaBrillance 2.2s ease-in-out infinite}@keyframes popupWaBouton{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(0,184,148,.55)}50%{transform:scale(1.045);box-shadow:0 0 0 14px rgba(0,184,148,0)}}@keyframes popupWaBrillance{0%{left:-80%}55%,100%{left:130%}}@media(prefers-reduced-motion:reduce){.popup-wa-btn,.popup-wa-btn::after{animation:none}}
-  .popup-wa-plus-tard{background:none;border:none;color:#07134F;font-size:15px;margin-top:12px;padding:10px;cursor:pointer;text-decoration:underline}
-  .popup-wa-fermer{position:absolute;top:10px;right:12px;background:none;border:none;font-size:28px;line-height:1;color:#07134F;cursor:pointer;padding:8px}
-  @keyframes popupWaFond{from{opacity:0}to{opacity:1}}
-  @keyframes popupWaMonte{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
-  @media(min-width:640px){.popup-wa-fond{align-items:center}}
-  </style>
-  <div class="popup-wa-fond" id="popup-wa-fond">
-    <div class="popup-wa" role="dialog" aria-modal="true" aria-label="Today’s rate is waiting on WhatsApp">
-      <button class="popup-wa-fermer" id="popup-wa-fermer" aria-label="Close">&times;</button>
-      <span class="popup-wa-badge">Mboapay</span>
-      <h2>Today’s rate is waiting on WhatsApp</h2>
-      <p>Join the Mboapay group: today’s rate is published there. Send from Cameroon, Chad, Gabon, Congo-Brazzaville and the Central African Republic to 33 destinations, all treated equally.</p>
-      <a class="popup-wa-btn" id="popup-wa-btn" href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY" target="_blank" rel="noopener">Join the WhatsApp group</a>
-      <button class="popup-wa-plus-tard" id="popup-wa-plus-tard">Later</button>
-    </div>
-  </div>
-  <script>
-  (function () {
-    var fond = document.getElementById('popup-wa-fond');
-    if (!fond) return;
-    function fermer() { fond.classList.remove('visible'); }
-    setTimeout(function () {
-      fond.classList.add('visible');
-      if (window.fbq) fbq('trackCustom', 'PopupWhatsAppAffiche');
-      var btnFermer = document.getElementById('popup-wa-fermer');
-      if (btnFermer) btnFermer.focus();
-    }, 10000);
-    document.getElementById('popup-wa-fermer').addEventListener('click', fermer);
-    document.getElementById('popup-wa-plus-tard').addEventListener('click', fermer);
-    fond.addEventListener('click', function (e) { if (e.target === fond) fermer(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && fond.classList.contains('visible')) fermer(); });
-    document.getElementById('popup-wa-btn').addEventListener('click', function () {
-      if (window.fbq) fbq('track', 'Lead');
-    });
-  })();
-  </script>
+<div class="copyright">© Mboapay — Easy Export Nigeria Ltd · Lagos, Kano, Douala</div>
+</div></footer>
+<a class="flottant" href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY" aria-label="Join the WhatsApp group"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.3.7 4.6 1.9 6.5L4 29l7.8-2c1.3.7 2.7 1 4.2 1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.8c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.2-2.8-1.2-4.3C7.8 10.6 11.5 6.9 16 6.9s8.2 3.7 8.2 8.2-3.7 8.7-8.2 8.7zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-2.3-1.1-3.8-2.4-4.8-4.2-.2-.3.2-.3.6-1.1.1-.1 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.9.9-1.1 2.1-.2 3.9 1.1 2.3 2.9 4.2 5.4 5.5 1.9 1 2.3 1.1 3.1 1 .7-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3z"/></svg></a>
+<div id="popup-wa-fond" role="dialog" aria-modal="true" aria-labelledby="popup-wa-titre">
+<div class="popup">
+<button id="popup-wa-fermer" aria-label="Close">×</button>
+<div class="eclair">⚡</div>
+<h2 id="popup-wa-titre">Today’s rate is waiting on WhatsApp</h2>
+<p>Join the Mboapay group: today’s rate is published there. Send from Cameroon, Chad, Gabon, Congo-Brazzaville and the Central African Republic to 33 destinations, all treated equally.</p>
+<a class="btn" id="popup-wa-btn" href="https://chat.whatsapp.com/JfCgMYlIEjhK8X2BuQe5eY">Join the WhatsApp group →</a>
+<button id="popup-wa-plus-tard">Later</button>
+</div></div>
+<script>
+(function(){document.addEventListener('click',function(e){var lien=e.target.closest?e.target.closest('a[href*="wa.me"], a[href*="chat.whatsapp.com"]'):null;if(!lien||lien.id==='popup-wa-btn')return;if(window.fbq)fbq('track','Lead');});})();
+(function(){var fond=document.getElementById('popup-wa-fond');if(!fond)return;function fermer(){fond.classList.remove('visible');}
+setTimeout(function(){fond.classList.add('visible');if(window.fbq)fbq('trackCustom','PopupWhatsAppAffiche');var b=document.getElementById('popup-wa-fermer');if(b)b.focus();},10000);
+document.getElementById('popup-wa-fermer').addEventListener('click',fermer);
+document.getElementById('popup-wa-plus-tard').addEventListener('click',fermer);
+fond.addEventListener('click',function(e){if(e.target===fond)fermer();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&fond.classList.contains('visible'))fermer();});
+document.getElementById('popup-wa-btn').addEventListener('click',function(){if(window.fbq)fbq('track','Lead');});})();
+</script>
 </body>
 </html>
